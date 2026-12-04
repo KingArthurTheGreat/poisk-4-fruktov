@@ -5,29 +5,25 @@ const classes = {
   apple: {
     name: "Яблоки",
     singular: "Яблоко",
-    icon: "🍎",
-    tint: "#f7e9e2",
+    color: "#b34d4d",
     stroke: "#963c3b",
   },
   banana: {
     name: "Бананы",
     singular: "Банан",
-    icon: "🍌",
-    tint: "#f6efd2",
+    color: "#b99b32",
     stroke: "#796113",
   },
   pear: {
     name: "Груши",
     singular: "Груша",
-    icon: "🍐",
-    tint: "#e9efd9",
+    color: "#748344",
     stroke: "#3d6836",
   },
   orange: {
     name: "Апельсины",
     singular: "Апельсин",
-    icon: "🍊",
-    tint: "#ffecd7",
+    color: "#da853a",
     stroke: "#a34614",
   },
 };
@@ -65,14 +61,15 @@ function showCounts(counts) {
   byId("stats").replaceChildren(
     ...Object.entries(classes).map(([label, fruit]) => {
       const row = element("div", undefined, "stat");
-      const icon = element("span", fruit.icon, "fruit");
-      icon.setAttribute("aria-hidden", "true");
-      icon.style.setProperty("--tint", fruit.tint);
-      row.append(
-        icon,
-        element("span", fruit.name, "name"),
-        element("b", counts?.[label] ?? "—"),
+      const swatch = element("span", undefined, "swatch");
+      swatch.setAttribute("aria-hidden", "true");
+      swatch.style.setProperty("--fruit-color", fruit.color);
+      const caption = element("span");
+      caption.append(
+        element("span", fruit.name, "fruit-name"),
+        element("small", label, "fruit-code"),
       );
+      row.append(swatch, caption, element("b", counts?.[label] ?? "—"));
       return row;
     }),
   );
@@ -144,7 +141,9 @@ async function display(scene, saved) {
   byId("meta").textContent =
     `${scene.width} × ${scene.height} · ${scene.elapsed_seconds.toLocaleString("ru-RU")} с`;
   byId("save").disabled = saved;
-  byId("save").textContent = saved ? "Сцена сохранена" : "Сохранить сцену";
+  byId("save-label").textContent = saved
+    ? "Сцена сохранена"
+    : "Сохранить сцену";
   byId("export").hidden = !saved;
   byId("export").href = `/api/scenes/${scene.id}/export`;
   const message = scene.detections.length
@@ -233,7 +232,7 @@ byId("save").onclick = () =>
   task(async () => {
     await api(`/api/scenes/${current.id}/save`, { method: "POST" });
     byId("save").disabled = true;
-    byId("save").textContent = "Сцена сохранена";
+    byId("save-label").textContent = "Сцена сохранена";
     byId("export").hidden = false;
     status("Сцена сохранена в истории.");
     await history();
@@ -241,3 +240,13 @@ byId("save").onclick = () =>
 byId("boxes").onchange = draw;
 showCounts(null);
 history().catch((error) => status(error.message, true));
+
+function updateNavigation() {
+  const section = location.hash === "#archive" ? "#archive" : "#analysis";
+  for (const link of document.querySelectorAll("nav a")) {
+    if (link.hash === section) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("hashchange", updateNavigation);
+updateNavigation();

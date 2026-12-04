@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.core import ROOT, Detector, Store, analyze
 
-app = FastAPI(title="Фруктоскоп")
+app = FastAPI(title="Поиск 4 фруктов")
 app.mount("/static", StaticFiles(directory=ROOT / "app/static"), name="static")
 store = Store()
 drafts = OrderedDict()
