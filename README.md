@@ -42,7 +42,7 @@ python3.13 -m venv .venv
 | [kaggle](kaggle/) и [scripts](scripts/) | Обучение, импорт весов, оценка и пакетная обработка |
 | [tests](tests/) и [reports](reports/) | Тесты, результаты экспериментов и проверки в браузере |
 | [exports](exports/) | Образцы JSON и CSV |
-| [docs](docs/) и [submission](submission/) | Руководство, визуальные примеры, требования хакатона и презентация |
+| [docs](docs/) и [submission](submission/) | Руководство, визуальные примеры и презентация проекта |
 
 ## Проверка и пакетный подсчёт
 
@@ -52,6 +52,6 @@ python3.13 -m venv .venv
 .venv/bin/python -m scripts.manage batch data/examples --output exports/answers.csv
 ```
 
-Для браузерной проверки нужен Google Chrome. Пакетный прогон записывает CSV с рамками и JSON со сводными числами. Для повторной оценки на публичной выборке скачайте архив `training-robust.zip` из релиза и распакуйте в `photo-examples/training/`. Команды обучения, расчёта метрик и отдельного конкурсного прогона приведены в руководстве. [Подробное руководство](docs/guides/project.md) · [Карта кода и экспериментов](PROJECT.md) · [Архивы фотографий и обучения](https://github.com/KingArthurTheGreat/poisk-4-fruktov/releases/tag/v1.1.0).
+Для браузерной проверки нужен Google Chrome. Пакетный прогон записывает CSV с рамками и JSON со сводными числами. Для повторной оценки на публичной выборке скачайте архив `training-robust.zip` из релиза и распакуйте в `photo-examples/training/`. Команды обучения, расчёта метрик и отдельного конкурсного прогона приведены в руководстве. [Подробное руководство](docs/guides/project.md) · [Архивы фотографий и обучения](https://github.com/KingArthurTheGreat/poisk-4-fruktov/releases/tag/v1.1.0).
 
 Проект выполнен с помощью Codex. Для иллюстрации интерфейса использован ImageGen. [Исходная модель YOLO](models/SOURCE.md) · [SigLIP и визуальные эталоны](models/PORTIONS.md) · [Источники демонстрационных снимков](data/demo/SOURCES.md).
