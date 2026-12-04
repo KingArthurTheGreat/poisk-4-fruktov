@@ -12,7 +12,8 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from app.core import Detector, counts, decode, load_config, sha
+from app.core import ROOT, Detector, counts, decode, load_config, sha
+from app.photo_files import marked_image
 
 FIELDS = [
     "photo_id",
@@ -81,6 +82,12 @@ def batch(folder, output, config, expect=None):
         raise ValueError("Сначала зафиксируйте веса и обработку командой freeze")
     detector = Detector(load_config(config))
     records = []
+    destination = Path(
+        os.environ.get("FRUIT_BATCH_PHOTOS", ROOT / "photo-examples/batch")
+    )
+    group = hashlib.sha256((str(out) + sha(config)).encode()).hexdigest()[:12]
+    pairs = destination / group
+    pairs.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter()
     for path in files:
         row = {
@@ -102,12 +109,29 @@ def batch(folder, output, config, expect=None):
             try:
                 row["detections"] = detector.predict(image)
                 row["counts"] = counts(row["detections"])
+                relative = path.relative_to(folder)
+                raw_path = pairs / "raw" / relative
+                marked_path = (
+                    pairs / "marked" / relative.with_name(relative.name + ".jpg")
+                )
+                raw_path.parent.mkdir(parents=True, exist_ok=True)
+                marked_path.parent.mkdir(parents=True, exist_ok=True)
+                with tempfile.TemporaryDirectory(dir=pairs) as temp:
+                    source_copy, overlay = Path(temp) / "raw", Path(temp) / "marked.jpg"
+                    source_copy.write_bytes(raw)
+                    marked_image(image, row["detections"]).save(overlay, quality=94)
+                    source_copy.replace(raw_path)
+                    overlay.replace(marked_path)
+                row["photo_files"] = {"raw": str(raw_path), "marked": str(marked_path)}
             except (RuntimeError, ValueError, OSError) as exc:
                 row.update(status="inference_error", error=str(exc))
         records.append(row)
     elapsed = time.perf_counter() - start
     text = io.StringIO(newline="")
-    writer = csv.DictWriter(text, fieldnames=FIELDS)
+    portion_fields = (
+        ["fraction", "fraction_source"] if detector.config.get("portions") else []
+    )
+    writer = csv.DictWriter(text, fieldnames=FIELDS + portion_fields)
     writer.writeheader()
     for record in records:
         base = {key: record[key] for key in ("photo_id", "status", "error")}
@@ -122,6 +146,7 @@ def batch(folder, output, config, expect=None):
                         class_id=d["class_id"],
                         label=d["label"],
                         confidence=d["confidence"],
+                        **{column: d.get(column, "") for column in portion_fields},
                         **coords,
                     )
                 )

@@ -7,34 +7,32 @@ from pathlib import Path
 import numpy as np
 
 from app.core import CLASSES, counts, decode
+from app.tiles import iou
 from scripts.batch import hardware
 from scripts.dataset import read_labels
 
 
-def iou(a, b):
-    width = max(0, min(a[2], b[2]) - max(a[0], b[0]))
-    height = max(0, min(a[3], b[3]) - max(a[1], b[1]))
-    intersection = width * height
-    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - intersection
-    return intersection / union if union > 0 else 0
-
-
-def match(pred, truth, cid, threshold):
-    remaining = [obj["bbox"] for obj in truth if obj["class_id"] == cid]
+def matched_objects(pred, truth, cid, threshold):
+    remaining = [obj for obj in truth if obj["class_id"] == cid]
     accepted = sorted(
         (p for p in pred if p["class_id"] == cid), key=lambda p: -p["confidence"]
     )
-    flags = []
     for detection in accepted:
         score, index = max(
-            ((iou(detection["bbox"], box), i) for i, box in enumerate(remaining)),
+            (
+                (iou(detection["bbox"], obj["bbox"]), i)
+                for i, obj in enumerate(remaining)
+            ),
             default=(0, -1),
         )
-        ok = score >= threshold
-        if ok:
-            remaining.pop(index)
-        flags.append((detection["confidence"], int(ok)))
-    return flags
+        yield detection, remaining.pop(index) if score >= threshold else None
+
+
+def match(pred, truth, cid, threshold):
+    return [
+        (detection["confidence"], int(target is not None))
+        for detection, target in matched_objects(pred, truth, cid, threshold)
+    ]
 
 
 def average_precision(matches, support):
@@ -52,7 +50,7 @@ def average_precision(matches, support):
 def summarize(frames, confidence):
     classes = {}
     for cid, label in CLASSES.items():
-        support = sum(counts(f["truth"])[label] for f in frames)
+        support = sum(t["class_id"] == cid for f in frames for t in f["truth"])
         aps = []
         for percent in range(50, 100, 5):
             matches = [
@@ -80,7 +78,7 @@ def summarize(frames, confidence):
         working = [p for p in f["predictions"] if p["confidence"] >= confidence]
         pc, tc = counts(working), counts(f["truth"])
         absolute_errors.extend(abs(pc[c] - tc[c]) for c in pc)
-        total_errors.append(abs(len(working) - len(f["truth"])))
+        total_errors.append(abs(sum(pc.values()) - sum(tc.values())))
 
     def mean_class(key):
         return float(np.mean([m[key] for m in classes.values()]))
@@ -111,10 +109,13 @@ def evaluate(manifest, detector, select=False):
         pred = detector.predict(image, threshold=0.001)
         elapsed += time.perf_counter() - start
         truth = []
-        for cid, x, y, w, h in read_labels(path.parent / row["label"]):
+        boxes = read_labels(path.parent / row["label"])
+        fractions = row.get("fractions", [1] * len(boxes))
+        for (cid, x, y, w, h), fraction in zip(boxes, fractions, strict=True):
             truth.append(
                 {
                     "class_id": cid + 1,
+                    "fraction": fraction,
                     "bbox": [
                         (x - w / 2) * image.width,
                         (y - h / 2) * image.height,
@@ -136,7 +137,7 @@ def evaluate(manifest, detector, select=False):
     if select:
         # Match once, then scan thresholds. Lower-confidence predictions are visited last.
         totals = {
-            cid: sum(counts(f["truth"])[name] for f in frames)
+            cid: sum(t["class_id"] == cid for f in frames for t in f["truth"])
             for cid, name in CLASSES.items()
         }
         matches = {

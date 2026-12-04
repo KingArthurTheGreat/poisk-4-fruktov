@@ -1,0 +1,1120 @@
+[
+  {
+    "image": "images/images.jpeg",
+    "label": "labels/images.txt",
+    "group": "user-images",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "573c386fba3cc55ed83b2ff40cb381a3e414e4a86b1571ce717af36d9e794592",
+    "fractions": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "origin": "user-provided",
+    "filename": "images.jpeg",
+    "conditions": [
+      "grayscale",
+      "frame_edge",
+      "overlap"
+    ]
+  },
+  {
+    "image": "images/images-2.jpeg",
+    "label": "labels/images-2.txt",
+    "group": "user-images-2",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "956731062c862fde5e514b9a0f5e972c1c2bcf86b6d1ba4df473d26778c959df",
+    "fractions": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "origin": "user-provided",
+    "filename": "images-2.jpeg",
+    "conditions": [
+      "low_light",
+      "spotted_skin",
+      "overlap"
+    ]
+  },
+  {
+    "image": "images/images-3.jpeg",
+    "label": "labels/images-3.txt",
+    "group": "user-images-3",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "74f5785037f1fc6ec5f4466f3e6c2f7e5375561a31b4c01bc67c31d938f87706",
+    "fractions": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "origin": "user-provided",
+    "filename": "images-3.jpeg",
+    "conditions": [
+      "outdoor",
+      "green_and_ripe",
+      "dense_bunch",
+      "blurred_background",
+      "overlap"
+    ]
+  },
+  {
+    "image": "images/360-Banana-2_r1_136.jpg",
+    "label": "labels/360-Banana-2_r1_136.txt",
+    "filename": "360-Banana-2_r1_136.jpg",
+    "group": "360/Banana 2",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "73ffa60a8eb6586178da2317d7c10f1a383d5e344a9bd0224f04576705725abf",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Banana%202/r1_136.jpg"
+  },
+  {
+    "image": "images/360-Banana-2_r1_288.jpg",
+    "label": "labels/360-Banana-2_r1_288.txt",
+    "filename": "360-Banana-2_r1_288.jpg",
+    "group": "360/Banana 2",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "a5f679431b96e8f86ec66311b3dffeb8710b412172a0a5e90d31c41cb877dfdc",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Banana%202/r1_288.jpg"
+  },
+  {
+    "image": "images/360-Banana-3_r0_138.jpg",
+    "label": "labels/360-Banana-3_r0_138.txt",
+    "filename": "360-Banana-3_r0_138.jpg",
+    "group": "360/Banana 3",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "9f1cced9f85d0651472af5a59a442bb844c5d941cc811f9ec4648c2e37b7cd0f",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Banana%203/r0_138.jpg"
+  },
+  {
+    "image": "images/360-Banana-3_r0_296.jpg",
+    "label": "labels/360-Banana-3_r0_296.txt",
+    "filename": "360-Banana-3_r0_296.jpg",
+    "group": "360/Banana 3",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "ed2880fadd20a45925b214a3a942b2905035d60504a849bc1688187c70d1855a",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Banana%203/r0_296.jpg"
+  },
+  {
+    "image": "images/360-Banana-4_r1_140.jpg",
+    "label": "labels/360-Banana-4_r1_140.txt",
+    "filename": "360-Banana-4_r1_140.jpg",
+    "group": "360/Banana 4",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "b7055ab4af7f725c90f931f8589aa7e4f54db75a0cf148b5566013ba24362f91",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Banana%204/r1_140.jpg"
+  },
+  {
+    "image": "images/360-Banana-4_r1_314.jpg",
+    "label": "labels/360-Banana-4_r1_314.txt",
+    "filename": "360-Banana-4_r1_314.jpg",
+    "group": "360/Banana 4",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "801a56460b19911a586a0ac46bb9e780bff4eeea089346f24aeae02f719d98e3",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Banana%204/r1_314.jpg"
+  },
+  {
+    "image": "images/360-Orange-2_r0_216.jpg",
+    "label": "labels/360-Orange-2_r0_216.txt",
+    "filename": "360-Orange-2_r0_216.jpg",
+    "group": "360/Orange 2",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "6badbb27df6004fe3c93072d192ad07641a3f7594097b258d2aaaa0d3e750339",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Orange%202/r0_216.jpg"
+  },
+  {
+    "image": "images/360-Orange-2_r2_138.jpg",
+    "label": "labels/360-Orange-2_r2_138.txt",
+    "filename": "360-Orange-2_r2_138.jpg",
+    "group": "360/Orange 2",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "7979c19f998082168eb66b9c8822b68d9808d0d9b87b057eb38e2e7937551406",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Orange%202/r2_138.jpg"
+  },
+  {
+    "image": "images/360-Orange-3_r0_22.jpg",
+    "label": "labels/360-Orange-3_r0_22.txt",
+    "filename": "360-Orange-3_r0_22.jpg",
+    "group": "360/Orange 3",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "cd14d59a89aec8d4b0edda993f5dd20622bd516d72ce34efc12781fd3b2b21ee",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Orange%203/r0_22.jpg"
+  },
+  {
+    "image": "images/360-Orange-3_r2_138.jpg",
+    "label": "labels/360-Orange-3_r2_138.txt",
+    "filename": "360-Orange-3_r2_138.jpg",
+    "group": "360/Orange 3",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "4794efbd9f7312a7e22a95f873a28e8d3861e811702b0d51e45093b74cd9698a",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Orange%203/r2_138.jpg"
+  },
+  {
+    "image": "images/360-Orange-4_r0_26.jpg",
+    "label": "labels/360-Orange-4_r0_26.txt",
+    "filename": "360-Orange-4_r0_26.jpg",
+    "group": "360/Orange 4",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "4854a5e219d5e375f263c3968ddcd1fc77db4d0246f3c9455c311cc259c741b2",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Orange%204/r0_26.jpg"
+  },
+  {
+    "image": "images/360-Orange-4_r2_58.jpg",
+    "label": "labels/360-Orange-4_r2_58.txt",
+    "filename": "360-Orange-4_r2_58.jpg",
+    "group": "360/Orange 4",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "7819c6fef72d43de81c6263340f884ccc9227a23b5ca4eabb6098bd1a74c1a49",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Orange%204/r2_58.jpg"
+  },
+  {
+    "image": "images/360-Orange-5_r0_218.jpg",
+    "label": "labels/360-Orange-5_r0_218.txt",
+    "filename": "360-Orange-5_r0_218.jpg",
+    "group": "360/Orange 5",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "cfdc55ce3398e7ad40bf5cb54462c8bc59c2cfae766f9274e4b220dbf1ca16a4",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Orange%205/r0_218.jpg"
+  },
+  {
+    "image": "images/360-Orange-5_r2_136.jpg",
+    "label": "labels/360-Orange-5_r2_136.txt",
+    "filename": "360-Orange-5_r2_136.jpg",
+    "group": "360/Orange 5",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "afef22338a9bb752c3f09686863cb7b3f5396b6ff8eefbce461947399fca3de0",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Orange%205/r2_136.jpg"
+  },
+  {
+    "image": "images/360-Pear-1_r0_180.jpg",
+    "label": "labels/360-Pear-1_r0_180.txt",
+    "filename": "360-Pear-1_r0_180.jpg",
+    "group": "360/Pear 1",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "ef06992049f45f89d23131018a2020bf8a02e745958d3b8345b07e9c36f45d9d",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%201/r0_180.jpg"
+  },
+  {
+    "image": "images/360-Pear-1_r1_220.jpg",
+    "label": "labels/360-Pear-1_r1_220.txt",
+    "filename": "360-Pear-1_r1_220.jpg",
+    "group": "360/Pear 1",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "680cca94e985aa512a8ace6c5eab254f861ab2ccca2be3c5c3b692c08d5bbadd",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%201/r1_220.jpg"
+  },
+  {
+    "image": "images/360-Pear-10_r0_216.jpg",
+    "label": "labels/360-Pear-10_r0_216.txt",
+    "filename": "360-Pear-10_r0_216.jpg",
+    "group": "360/Pear 10",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "9d2b94e5f3a6414ea632c128f3c8f8ebc85edb936c21f4da2d0f30687656ef91",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%2010/r0_216.jpg"
+  },
+  {
+    "image": "images/360-Pear-10_r2_138.jpg",
+    "label": "labels/360-Pear-10_r2_138.txt",
+    "filename": "360-Pear-10_r2_138.jpg",
+    "group": "360/Pear 10",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "541f6d1edc0a8dc7c4f2ebb06f22666944c58930a4955dfd3d0b53822b1c5c3f",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%2010/r2_138.jpg"
+  },
+  {
+    "image": "images/360-Pear-11_r0_216.jpg",
+    "label": "labels/360-Pear-11_r0_216.txt",
+    "filename": "360-Pear-11_r0_216.jpg",
+    "group": "360/Pear 11",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "c0a60d6d72557e6f7406ca4ee1ab62addd267a9d8b9833a1f0c4aecb9de5c08b",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%2011/r0_216.jpg"
+  },
+  {
+    "image": "images/360-Pear-11_r2_138.jpg",
+    "label": "labels/360-Pear-11_r2_138.txt",
+    "filename": "360-Pear-11_r2_138.jpg",
+    "group": "360/Pear 11",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "5629b76a6c19fae4b6e6934e9fcf41ee8d662612c71910bf1b3c1f990aacbfbb",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%2011/r2_138.jpg"
+  },
+  {
+    "image": "images/360-Pear-13_r0_22.jpg",
+    "label": "labels/360-Pear-13_r0_22.txt",
+    "filename": "360-Pear-13_r0_22.jpg",
+    "group": "360/Pear 13",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "3004581ba214d2ca5583f12ca9b753e5678d30718189d3e9104ba8c6ff61d79e",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%2013/r0_22.jpg"
+  },
+  {
+    "image": "images/360-Pear-13_r2_138.jpg",
+    "label": "labels/360-Pear-13_r2_138.txt",
+    "filename": "360-Pear-13_r2_138.jpg",
+    "group": "360/Pear 13",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "6cbcb8573840ddd7378d563c8856ca147edc9522081d5c8683ff203d9ed1acee",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%2013/r2_138.jpg"
+  },
+  {
+    "image": "images/360-Pear-3_r0_206.jpg",
+    "label": "labels/360-Pear-3_r0_206.txt",
+    "filename": "360-Pear-3_r0_206.jpg",
+    "group": "360/Pear 3",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "fbe35ad0b9f94886e822021c5b39d44b08c4a0b94cafd4ca7ffd98bae16d5a76",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%203/r0_206.jpg"
+  },
+  {
+    "image": "images/360-Pear-3_r1_84.jpg",
+    "label": "labels/360-Pear-3_r1_84.txt",
+    "filename": "360-Pear-3_r1_84.jpg",
+    "group": "360/Pear 3",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "c2b8c88587cc9d061b7ad1f88d4fa76764701670171c73d019812a5de6d199b9",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%203/r1_84.jpg"
+  },
+  {
+    "image": "images/360-Pear-5_r0_218.jpg",
+    "label": "labels/360-Pear-5_r0_218.txt",
+    "filename": "360-Pear-5_r0_218.jpg",
+    "group": "360/Pear 5",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "3442d3f63313218906e410bf0968684a272a2255ab089eeb287abdbadcc8a66d",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%205/r0_218.jpg"
+  },
+  {
+    "image": "images/360-Pear-5_r2_138.jpg",
+    "label": "labels/360-Pear-5_r2_138.txt",
+    "filename": "360-Pear-5_r2_138.jpg",
+    "group": "360/Pear 5",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "e1e5eb1ca398659784ca17030d10b527611b98bde0bd0d7b65961257d56655c7",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%205/r2_138.jpg"
+  },
+  {
+    "image": "images/360-Pear-6_r0_218.jpg",
+    "label": "labels/360-Pear-6_r0_218.txt",
+    "filename": "360-Pear-6_r0_218.jpg",
+    "group": "360/Pear 6",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "ec361978d6aec477f1e88afdf9bbd039239c5033d933300111558dc1fee32974",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%206/r0_218.jpg"
+  },
+  {
+    "image": "images/360-Pear-6_r2_14.jpg",
+    "label": "labels/360-Pear-6_r2_14.txt",
+    "filename": "360-Pear-6_r2_14.jpg",
+    "group": "360/Pear 6",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "870e4a10639f1b34c6ba907e2badbb901741b32d061769399ebc26ca506a5f64",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%206/r2_14.jpg"
+  },
+  {
+    "image": "images/360-Pear-7_r0_218.jpg",
+    "label": "labels/360-Pear-7_r0_218.txt",
+    "filename": "360-Pear-7_r0_218.jpg",
+    "group": "360/Pear 7",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "4567731c1c17fc0f258a9eaf608a989bbe2670d92467d0a1feb8ca939fc92623",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%207/r0_218.jpg"
+  },
+  {
+    "image": "images/360-Pear-7_r2_138.jpg",
+    "label": "labels/360-Pear-7_r2_138.txt",
+    "filename": "360-Pear-7_r2_138.jpg",
+    "group": "360/Pear 7",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "871ff3bb598c7cc3590e078be077259423cdcf29c4d3d4f291b45b8f1f04974d",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%207/r2_138.jpg"
+  },
+  {
+    "image": "images/360-Pear-8_r0_258.jpg",
+    "label": "labels/360-Pear-8_r0_258.txt",
+    "filename": "360-Pear-8_r0_258.jpg",
+    "group": "360/Pear 8",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "77f828499d440956bef84cc59217f3cc04ea526f812f73c8db9b66d87709ba00",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%208/r0_258.jpg"
+  },
+  {
+    "image": "images/360-Pear-8_r2_58.jpg",
+    "label": "labels/360-Pear-8_r2_58.txt",
+    "filename": "360-Pear-8_r2_58.jpg",
+    "group": "360/Pear 8",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "4c97bae77f0d03ca29c439c42d353fcfcb615ed142881c022e4ad55689439623",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%208/r2_58.jpg"
+  },
+  {
+    "image": "images/360-Pear-9_r0_256.jpg",
+    "label": "labels/360-Pear-9_r0_256.txt",
+    "filename": "360-Pear-9_r0_256.jpg",
+    "group": "360/Pear 9",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "4185c3b64ea5693e685ffc7221b28209dd37b8046140ffb4d120b3d7185d2c43",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%209/r0_256.jpg"
+  },
+  {
+    "image": "images/360-Pear-9_r2_58.jpg",
+    "label": "labels/360-Pear-9_r2_58.txt",
+    "filename": "360-Pear-9_r2_58.jpg",
+    "group": "360/Pear 9",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "550dad042c7fe9df690a9bea2c6c42afa21fcb1284b32e9f4d6ae9526286e742",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%209/r2_58.jpg"
+  },
+  {
+    "image": "images/360-Pear-common-1_r0_214.jpg",
+    "label": "labels/360-Pear-common-1_r0_214.txt",
+    "filename": "360-Pear-common-1_r0_214.jpg",
+    "group": "360/Pear common 1",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "c8130cdf7d92d5fd3d72db09ccefcafed45005fb6e9399896be7795f6282f1c0",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%20common%201/r0_214.jpg"
+  },
+  {
+    "image": "images/360-Pear-common-1_r2_136.jpg",
+    "label": "labels/360-Pear-common-1_r2_136.txt",
+    "filename": "360-Pear-common-1_r2_136.jpg",
+    "group": "360/Pear common 1",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "f28183fd8822e23660d6f1f6749a88f70eb600e41456128916193a697ee70c8e",
+    "fractions": [
+      1
+    ],
+    "origin": "fruits360",
+    "original": "https://raw.githubusercontent.com/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Pear%20common%201/r2_136.jpg"
+  },
+  {
+    "image": "images/nadia-17_Banana.jpg",
+    "label": "labels/nadia-17_Banana.txt",
+    "filename": "nadia-17_Banana.jpg",
+    "group": "nadia/17_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "73adc57a434954de740cfe45c2d9b55bfec2e473537565e393a528aa89aacc4d",
+    "fractions": [
+      0.5,
+      0.5
+    ],
+    "origin": "afsananadia",
+    "original": "17_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-12_Banana.jpg",
+    "label": "labels/nadia-12_Banana.txt",
+    "filename": "nadia-12_Banana.jpg",
+    "group": "nadia/12_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "3493b0cede2dc1d1c5a2e008c156c6c445287cf7a235b7553ec351ca42b05bfd",
+    "fractions": [
+      1,
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "12_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-04_Banana.jpg",
+    "label": "labels/nadia-04_Banana.txt",
+    "filename": "nadia-04_Banana.jpg",
+    "group": "nadia/04_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "88c78a9d33f1d6eeca2dd8077a76a7cf47d376d6dfa33f4bbec0ce678d4deaaf",
+    "fractions": [
+      1,
+      1,
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "04_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-23_Banana.jpg",
+    "label": "labels/nadia-23_Banana.txt",
+    "filename": "nadia-23_Banana.jpg",
+    "group": "nadia/23_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "9125bdd19f7239611259d6f791cc6d8b71db368469710d9a1c72f141b34488cd",
+    "fractions": [
+      1,
+      1,
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "23_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-19_Orange.jpg",
+    "label": "labels/nadia-19_Orange.txt",
+    "filename": "nadia-19_Orange.jpg",
+    "group": "nadia/19_Orange",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "b4cf46975ca8072b00b36a5fc396b7eac15d7332d476b9b9cac6b7aa699cc2bb",
+    "fractions": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "origin": "afsananadia",
+    "original": "19_Orange.jpg"
+  },
+  {
+    "image": "images/nadia-28_Orange.jpg",
+    "label": "labels/nadia-28_Orange.txt",
+    "filename": "nadia-28_Orange.jpg",
+    "group": "nadia/28_Orange",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "5ab8141c308ef0fb2bbbcb3731b04573eafc8c03f767a7676e306e95a7eddef9",
+    "fractions": [
+      1,
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "28_Orange.jpg"
+  },
+  {
+    "image": "images/nadia-29_Orange.jpg",
+    "label": "labels/nadia-29_Orange.txt",
+    "filename": "nadia-29_Orange.jpg",
+    "group": "nadia/29_Orange",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "ad73e32be67819bf771d63832e7447821411362facafa7aff05a62136af08a8e",
+    "fractions": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "29_Orange.jpg"
+  },
+  {
+    "image": "images/nadia-31_Orange.jpg",
+    "label": "labels/nadia-31_Orange.txt",
+    "filename": "nadia-31_Orange.jpg",
+    "group": "nadia/31_Orange",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "82f34e25870432a4e2cd4b3593b148978fbdc2004a05a6239341a7d8636ffea6",
+    "fractions": [
+      1,
+      1,
+      0.5
+    ],
+    "origin": "afsananadia",
+    "original": "31_Orange.jpg"
+  },
+  {
+    "image": "images/nadia-32_Orange.jpg",
+    "label": "labels/nadia-32_Orange.txt",
+    "filename": "nadia-32_Orange.jpg",
+    "group": "nadia/32_Orange",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "c6fdfae1072a05b01a49fdf41fea20f35e6809c1cb0cb89e242c9af60a400223",
+    "fractions": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "32_Orange.jpg"
+  },
+  {
+    "image": "images/nadia-02_Banana.jpg",
+    "label": "labels/nadia-02_Banana.txt",
+    "filename": "nadia-02_Banana.jpg",
+    "group": "nadia/02_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "2b211b15df72252a29b54f326409d6a9d563ade0606bfb9119a29ccb5e991cd5",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "02_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-06_Banana.jpg",
+    "label": "labels/nadia-06_Banana.txt",
+    "filename": "nadia-06_Banana.jpg",
+    "group": "nadia/06_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "7bc99287f4db8a3f6ea7de2ccbea9b280795afcf1a5eb19af78d6e2f6a8ac2eb",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "06_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-07_Banana.jpg",
+    "label": "labels/nadia-07_Banana.txt",
+    "filename": "nadia-07_Banana.jpg",
+    "group": "nadia/07_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "096adfbad422204873dd0f8f0e74e5e72f1e94ad17972eab201aa1e9ed0e9cee",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "07_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-08_Banana.jpg",
+    "label": "labels/nadia-08_Banana.txt",
+    "filename": "nadia-08_Banana.jpg",
+    "group": "nadia/08_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "9f529c18435593cf65c1f7427806a1eda63604977978829ba4b46902b552a80c",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "08_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-09_Banana.jpg",
+    "label": "labels/nadia-09_Banana.txt",
+    "filename": "nadia-09_Banana.jpg",
+    "group": "nadia/09_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "5e115dbcda39ffd4efa91671889c47a5a2f6884df90b2d02d1e3e2d996993a59",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "09_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-11_Banana.jpg",
+    "label": "labels/nadia-11_Banana.txt",
+    "filename": "nadia-11_Banana.jpg",
+    "group": "nadia/11_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "c4e866735d85efde4e519f5dce4fdd62fdf20b9829e0d9ae05965f23ddbd67a8",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "11_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-14_Banana.jpg",
+    "label": "labels/nadia-14_Banana.txt",
+    "filename": "nadia-14_Banana.jpg",
+    "group": "nadia/14_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "552d59ff2a80eef42d403ef09eb719032c7411179b3a137cb651efadb511aed8",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "14_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-15_Banana.jpg",
+    "label": "labels/nadia-15_Banana.txt",
+    "filename": "nadia-15_Banana.jpg",
+    "group": "nadia/15_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "53553471d051cd897bdfaa897b1cc9272d0c8dc60baa832d223003a47a42f60f",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "15_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-16_Banana.jpg",
+    "label": "labels/nadia-16_Banana.txt",
+    "filename": "nadia-16_Banana.jpg",
+    "group": "nadia/16_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "2ff4db5b7a0082e96f71920677a2dfd822425cea50e02cdf5179c93813430b4e",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "16_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-24_Banana.jpg",
+    "label": "labels/nadia-24_Banana.txt",
+    "filename": "nadia-24_Banana.jpg",
+    "group": "nadia/24_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "9d2c4eba0223d53d9a7892e2fa2ee347360453f59e2e66a438a917c3cb75d4a4",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "24_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-28_Banana.jpg",
+    "label": "labels/nadia-28_Banana.txt",
+    "filename": "nadia-28_Banana.jpg",
+    "group": "nadia/28_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "e630b7ff0c2882eb5003cd51a6b02696223d5b26ac1664a5a67bbc2adce1da2a",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "28_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-29_Banana.jpg",
+    "label": "labels/nadia-29_Banana.txt",
+    "filename": "nadia-29_Banana.jpg",
+    "group": "nadia/29_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "cf63ab3d91845c02533cc5f1c41b747408ddfacfc9445e600febc5d6dabbe7db",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "29_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-30_Banana.jpg",
+    "label": "labels/nadia-30_Banana.txt",
+    "filename": "nadia-30_Banana.jpg",
+    "group": "nadia/30_Banana",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "6f3b3b441c1103bf57c5d434b4bbdc0fecea382a3078524c0cdd1cc054fd9bae",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "30_Banana.jpg"
+  },
+  {
+    "image": "images/nadia-13_Orange.jpg",
+    "label": "labels/nadia-13_Orange.txt",
+    "filename": "nadia-13_Orange.jpg",
+    "group": "nadia/13_Orange",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "df40a3a84e1925065c1e64b988ad90a0284e883bf51dd955982e582e2330b48f",
+    "fractions": [
+      1
+    ],
+    "origin": "afsananadia",
+    "original": "13_Orange.jpg"
+  },
+  {
+    "image": "images/nadia-01_Grapes.jpg",
+    "label": "labels/nadia-01_Grapes.txt",
+    "filename": "nadia-01_Grapes.jpg",
+    "group": "nadia/01_Grapes",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "cee7ae4778c951c8e51f2dec911dbaf963ad17c017496cd5032c002efbdcc4d8",
+    "fractions": [],
+    "origin": "afsananadia",
+    "original": "01_Grapes.jpg"
+  },
+  {
+    "image": "images/nadia-03_Papaya.jpeg",
+    "label": "labels/nadia-03_Papaya.txt",
+    "filename": "nadia-03_Papaya.jpeg",
+    "group": "nadia/03_Papaya",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "7fa00869d02248a54ba19dc30aabfa82f9f0032bf806f00c73d914aae12c73c0",
+    "fractions": [],
+    "origin": "afsananadia",
+    "original": "03_Papaya.jpeg"
+  },
+  {
+    "image": "images/nadia-09_Mango.jpg",
+    "label": "labels/nadia-09_Mango.txt",
+    "filename": "nadia-09_Mango.jpg",
+    "group": "nadia/09_Mango",
+    "split": "train",
+    "source": "external",
+    "eligible": false,
+    "sha256": "b2dc8d619cd46aeac20b69ce57d5a76f6400c95f2d0bf8ef04a29ec51f36f045",
+    "fractions": [],
+    "origin": "afsananadia",
+    "original": "09_Mango.jpg"
+  }
+]

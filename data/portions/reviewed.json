@@ -1,0 +1,635 @@
+{
+  "additional_boxes": {
+    "orange_7": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.53,
+          0.15,
+          0.96,
+          0.92
+        ]
+      }
+    ],
+    "orange_9": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.48,
+          0.29,
+          0.92,
+          0.84
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.14,
+          0.52,
+          0.61,
+          0.9
+        ]
+      }
+    ],
+    "orange_10": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.4,
+          0.02,
+          0.98,
+          0.9
+        ]
+      }
+    ],
+    "orange_22": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.58,
+          0.25,
+          0.96,
+          0.9
+        ]
+      }
+    ],
+    "orange_23": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.11,
+          0.4,
+          0.57,
+          0.79
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.35,
+          0.53,
+          0.8,
+          0.87
+        ]
+      }
+    ],
+    "orange_26": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.09,
+          0.3,
+          0.42,
+          0.74
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.42,
+          0.52,
+          0.8,
+          0.77
+        ]
+      }
+    ],
+    "orange_31": [
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.05,
+          0.14,
+          0.49,
+          0.43
+        ]
+      },
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.05,
+          0.52,
+          0.47,
+          0.91
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.53,
+          0.61,
+          0.95,
+          0.88
+        ]
+      }
+    ],
+    "orange_36": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.11,
+          0.4,
+          0.52,
+          0.91
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.46,
+          0.59,
+          0.86,
+          0.97
+        ]
+      }
+    ],
+    "orange_47": [
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.5,
+          0.31,
+          0.94,
+          0.83
+        ]
+      }
+    ],
+    "orange_50": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.09,
+          0.32,
+          0.49,
+          0.86
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.4,
+          0.57,
+          0.84,
+          0.95
+        ]
+      }
+    ],
+    "orange_51": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.04,
+          0.12,
+          0.53,
+          0.91
+        ]
+      }
+    ],
+    "orange_59": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.38,
+          0.41,
+          0.9,
+          0.81
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.1,
+          0.52,
+          0.55,
+          0.91
+        ]
+      }
+    ],
+    "orange_61": [
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.39,
+          0.47,
+          0.98,
+          0.87
+        ]
+      }
+    ],
+    "orange_63": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.01,
+          0.25,
+          0.49,
+          0.92
+        ]
+      }
+    ],
+    "orange_74": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.51,
+          0.17,
+          0.97,
+          0.82
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.13,
+          0.51,
+          0.63,
+          0.94
+        ]
+      }
+    ],
+    "orange_78": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.07,
+          0.06,
+          0.56,
+          0.95
+        ]
+      }
+    ],
+    "orange_80": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.45,
+          0.19,
+          0.97,
+          0.89
+        ]
+      }
+    ],
+    "orange_82": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.4,
+          0.29,
+          0.95,
+          0.81
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.04,
+          0.58,
+          0.61,
+          0.92
+        ]
+      }
+    ],
+    "orange_84": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.07,
+          0.14,
+          0.56,
+          0.84
+        ]
+      }
+    ],
+    "orange_92": [
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.21,
+          0.49,
+          0.73,
+          0.88
+        ]
+      }
+    ],
+    "orange_94": [
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.01,
+          0.51,
+          0.5,
+          0.92
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.4,
+          0.59,
+          0.91,
+          0.97
+        ]
+      }
+    ],
+    "apple_12": [
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.36,
+          0.47,
+          0.94,
+          0.86
+        ]
+      }
+    ],
+    "apple_32": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.03,
+          0.22,
+          0.55,
+          0.97
+        ]
+      }
+    ],
+    "apple_40": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.12,
+          0.17,
+          0.57,
+          0.93
+        ]
+      },
+      {
+        "fraction": 0.25,
+        "xyxy": [
+          0.52,
+          0.55,
+          0.94,
+          0.97
+        ]
+      }
+    ],
+    "apple_54": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.4,
+          0.3,
+          0.96,
+          0.92
+        ]
+      }
+    ],
+    "apple_59": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.37,
+          0.44,
+          0.86,
+          0.93
+        ]
+      }
+    ],
+    "apple_66": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.12,
+          0.33,
+          0.57,
+          0.95
+        ]
+      }
+    ],
+    "apple_67": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.1,
+          0.28,
+          0.61,
+          0.9
+        ]
+      }
+    ],
+    "apple_76": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.42,
+          0.23,
+          0.94,
+          0.85
+        ]
+      }
+    ],
+    "apple_95": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.34,
+          0.025,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0,
+          0.735,
+          0.17,
+          1
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.137,
+          0.927,
+          0.415,
+          1
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.455,
+          0.95,
+          0.665,
+          1
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.824,
+          0.613,
+          1,
+          0.875
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.78,
+          0.83,
+          1,
+          1
+        ],
+        "visibility": "occluded_or_frame_edge"
+      }
+    ],
+    "orange_87": [
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.38,
+          0.55,
+          0.69,
+          0.875
+        ]
+      },
+      {
+        "fraction": 0.5,
+        "xyxy": [
+          0.64,
+          0.54,
+          0.91,
+          0.85
+        ]
+      }
+    ],
+    "apple_26": [
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.17,
+          0.065,
+          0.63,
+          0.71
+        ],
+        "visibility": "occluded_or_frame_edge"
+      }
+    ],
+    "apple_27": [
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.4,
+          0.11,
+          0.94,
+          1
+        ],
+        "visibility": "occluded_or_frame_edge"
+      }
+    ],
+    "apple_58": [
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.39,
+          0,
+          0.97,
+          0.43
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.035,
+          0,
+          0.31,
+          0.17
+        ],
+        "visibility": "occluded_or_frame_edge"
+      }
+    ],
+    "orange_19": [
+      {
+        "fraction": 1,
+        "xyxy": [
+          0,
+          0,
+          0.31,
+          0.405
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.7,
+          0,
+          1,
+          0.33
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0,
+          0.39,
+          0.115,
+          0.87
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.919,
+          0.32,
+          1,
+          0.8
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0,
+          0.855,
+          0.3,
+          1
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.36,
+          0.855,
+          0.735,
+          1
+        ],
+        "visibility": "occluded_or_frame_edge"
+      },
+      {
+        "fraction": 1,
+        "xyxy": [
+          0.79,
+          0.815,
+          1,
+          1
+        ],
+        "visibility": "occluded_or_frame_edge"
+      }
+    ]
+  },
+  "existing": {
+    "orange_47": {
+      "0": 0.75
+    }
+  }
+}

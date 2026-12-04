@@ -113,6 +113,7 @@ def test_metrics_exact(tmp_path):
 def test_batch_keeps_empty_and_errors(tmp_path, monkeypatch):
     import scripts.batch as module
 
+    monkeypatch.setenv("FRUIT_BATCH_PHOTOS", str(tmp_path / "pairs"))
     source = tmp_path / "input"
     source.mkdir()
     Image.new("RGB", (16, 16)).save(source / "empty.png")

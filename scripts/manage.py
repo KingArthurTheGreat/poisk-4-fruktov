@@ -36,7 +36,7 @@ def parser():
     p = sub.add_parser("batch")
     p.add_argument("folder")
     p.add_argument("--output", default="exports/answers.csv")
-    p.add_argument("--config", default="configs/frozen.json")
+    p.add_argument("--config", default="configs/portions-frozen.json")
     p.add_argument("--expect", type=int)
     p = sub.add_parser("convert")
     p.add_argument("csv")

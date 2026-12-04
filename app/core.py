@@ -30,7 +30,7 @@ def sha(path):
 
 def load_config(path=None):
     config_path = Path(
-        path or os.environ.get("FRUIT_CONFIG", ROOT / "configs/frozen.json")
+        path or os.environ.get("FRUIT_CONFIG", ROOT / "configs/app.json")
     )
     config = json.loads(config_path.read_text(encoding="utf-8"))
     weights = ROOT / config["weights"]
@@ -71,22 +71,49 @@ class Detector:
         }
         if set(self.mapping.values()) != set(CLASSES):
             raise ValueError("В модели нет четырёх целевых классов")
+        self.portions = None
+        if spec := self.config.get("portions"):
+            from app.portions import PortionEstimator
+
+            for key in ("vision", "reference"):
+                path = ROOT / spec[key]
+                if not path.is_file() or sha(path) != spec[key + "_sha256"]:
+                    raise ValueError(
+                        f"Файл оценки долей отсутствует или изменён: {path.name}"
+                    )
+            self.portions = PortionEstimator(
+                ROOT / spec["vision"], ROOT / spec["reference"]
+            )
+        self.recovery = None
+        self.recovery_classes = set()
+        if recovery := self.config.get("recovery"):
+            if sha(ROOT / recovery["weights"]) != recovery["sha256"]:
+                raise ValueError(
+                    "Хеш дополнительных весов YOLO не совпадает с конфигурацией"
+                )
+            self.recovery = Detector(recovery)
+            self.recovery_classes = set(recovery["classes"])
         self.lock = threading.Lock()
 
-    def predict(self, image, threshold=None):
+    def _boxes(self, images, threshold, class_indices, image_size=None):
         config = self.config
-        with self.lock:
-            result = self.model.predict(
-                image,
-                conf=config["confidence"] if threshold is None else threshold,
-                iou=config["nms_iou"],
-                imgsz=config["imgsz"],
-                device=config["device"],
-                classes=list(self.mapping),
-                max_det=300,
-                augment=False,
-                verbose=False,
-            )[0]
+        results = self.model.predict(
+            images,
+            conf=threshold,
+            iou=config["nms_iou"],
+            imgsz=image_size or config["imgsz"],
+            device=config["device"],
+            classes=class_indices,
+            max_det=300,
+            augment=False,
+            verbose=False,
+        )
+        return [
+            self._convert_boxes(result, im)
+            for result, im in zip(results, images, strict=True)
+        ]
+
+    def _convert_boxes(self, result, image):
         detections = []
         for box in result.boxes:
             class_id = self.mapping[int(box.cls.item())]
@@ -94,6 +121,8 @@ class Detector:
             bbox = [
                 min(limit, max(0, v)) for v, limit in zip(box.xyxy[0].tolist(), bounds)
             ]
+            if bbox[2] <= bbox[0] or bbox[3] <= bbox[1]:
+                continue
             detections.append(
                 {
                     "class_id": class_id,
@@ -104,11 +133,59 @@ class Detector:
             )
         return detections
 
+    def predict(self, image, threshold=None):
+        threshold = self.config["confidence"] if threshold is None else threshold
+        portion_config = self.config.get("portions", {})
+        background_margin = portion_config.get("background_margin")
+        with self.lock:
+            (detections,) = self._boxes([image], threshold, list(self.mapping))
+            from app.tiles import iou, refine
+
+            present = {d["label"] for d in detections}
+            names = set(self.config.get("tiled_classes", []))
+            missing = (names | self.recovery_classes) - present
+            hint = None
+            scene_margin = portion_config.get("scene_background_margin")
+            background_scene = False
+            if self.portions and (missing or scene_margin is not None):
+                class_id, contrast = self.portions.scene_evidence(image)
+                hint = CLASSES.get(class_id)
+                background_scene = scene_margin is not None and contrast > scene_margin
+                if background_scene:
+                    background_margin = 0.0
+            if self.recovery and hint in self.recovery_classes - present:
+                recovered = [
+                    d for d in self.recovery.predict(image) if d["label"] == hint
+                ]
+                if recovered:
+                    detections = [
+                        d
+                        for d in detections
+                        if not any(iou(d["bbox"], p["bbox"]) > 0.55 for p in recovered)
+                    ]
+                    detections.extend(
+                        dict(d, detector_source="recovery_yolo") for d in recovered
+                    )
+                    present.add(hint)
+            if names and not background_scene:
+                active = names.intersection(present | {hint})
+
+                def predict_crops(crops, active, image_size=None):
+                    indices = [
+                        i for i, cid in self.mapping.items() if CLASSES[cid] in active
+                    ]
+                    return self._boxes(crops, min(threshold, 0.20), indices, image_size)
+
+                detections = refine(image, detections, active, hint, predict_crops)
+        if detections and self.portions:
+            self.portions.estimate(image, detections, background_margin)
+        return detections
+
 
 def counts(detections):
     result = dict.fromkeys(CLASSES.values(), 0)
     for detection in detections:
-        result[CLASSES[detection["class_id"]]] += 1
+        result[CLASSES[detection["class_id"]]] += detection.get("fraction", 1)
     return result
 
 
@@ -161,7 +238,7 @@ def analyze(raw, name, detector):
     png = buffer.getvalue()
     scene_id = str(uuid.uuid4())
     scene = {
-        "schema_version": 1,
+        "schema_version": 2,
         "id": scene_id,
         "filename": Path(name).name,
         "created_at": datetime.now(UTC).isoformat(),

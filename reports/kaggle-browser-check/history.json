@@ -1,0 +1,145 @@
+[
+  {
+    "schema_version": 2,
+    "id": "63650986-3af2-40b5-ab7a-aff39c91de96",
+    "filename": "cup.png",
+    "created_at": "2026-12-04T19:32:00.324073+00:00",
+    "width": 600,
+    "height": 800,
+    "image_url": "/api/scenes/63650986-3af2-40b5-ab7a-aff39c91de96/image",
+    "image_sha256": "b8f92e0dd26c47e2d54ce96d42272398d7760c5ca4bd16fa00010ca177ef36b4",
+    "detections": [],
+    "counts": {
+      "apple": 0,
+      "banana": 0,
+      "pear": 0,
+      "orange": 0
+    },
+    "config": {
+      "weights": "models/fruit4-kaggle.pt",
+      "confidence": 0.35,
+      "nms_iou": 0.5,
+      "imgsz": 320,
+      "device": "cpu",
+      "status": "YOLO11m trained on Kaggle, diverse fine-tune; calibrated on public validation",
+      "sha256": "36ba4296154d52be25945ca4ab58b9c8da8a71a756ec96a449c804578fb5abcc",
+      "portions": {
+        "model": "SigLIP B/16, zero-shot and reviewed training crops",
+        "vision": "models/portion-vision.onnx",
+        "vision_sha256": "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058",
+        "reference": "models/portion-reference.npz",
+        "reference_sha256": "a39a89f1667f2b6954249b59b4f047aaff009f88a1775e68631965ed8575ce21",
+        "background_margin": 0.032,
+        "scene_background_margin": 0.06
+      },
+      "tiled_classes": [
+        "banana"
+      ],
+      "recovery": {
+        "weights": "models/fruit.pt",
+        "sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
+        "imgsz": 640,
+        "nms_iou": 0.5,
+        "device": "cpu",
+        "confidence": 0.55,
+        "classes": [
+          "pear"
+        ]
+      }
+    },
+    "elapsed_seconds": 0.301
+  },
+  {
+    "schema_version": 2,
+    "id": "80ac98c3-cd79-4473-b35c-3559066bf88b",
+    "filename": "table.jpg",
+    "created_at": "2026-12-04T19:31:59.295222+00:00",
+    "width": 1200,
+    "height": 800,
+    "image_url": "/api/scenes/80ac98c3-cd79-4473-b35c-3559066bf88b/image",
+    "image_sha256": "9ecee17656833b4a9fb747c902f05e3831d4b28039f29843e500d7a94389552b",
+    "detections": [
+      {
+        "class_id": 1,
+        "label": "apple",
+        "confidence": 0.9176902174949646,
+        "bbox": [
+          23.926103591918945,
+          402.14825439453125,
+          281.0194396972656,
+          667.6709594726562
+        ],
+        "fraction": 1.0,
+        "fraction_source": "visual_estimate",
+        "review_fraction": false
+      },
+      {
+        "class_id": 1,
+        "label": "apple",
+        "confidence": 0.8512548804283142,
+        "bbox": [
+          197.0560302734375,
+          244.1736297607422,
+          431.04443359375,
+          461.01025390625
+        ],
+        "fraction": 1.0,
+        "fraction_source": "visual_estimate",
+        "review_fraction": false
+      },
+      {
+        "class_id": 2,
+        "label": "banana",
+        "confidence": 0.5187896490097046,
+        "bbox": [
+          425.8713073730469,
+          517.3165283203125,
+          911.08349609375,
+          708.0206298828125
+        ],
+        "fraction": 1.0,
+        "fraction_source": "visual_estimate",
+        "review_fraction": true
+      }
+    ],
+    "counts": {
+      "apple": 2.0,
+      "banana": 1.0,
+      "pear": 0,
+      "orange": 0
+    },
+    "config": {
+      "weights": "models/fruit4-kaggle.pt",
+      "confidence": 0.35,
+      "nms_iou": 0.5,
+      "imgsz": 320,
+      "device": "cpu",
+      "status": "YOLO11m trained on Kaggle, diverse fine-tune; calibrated on public validation",
+      "sha256": "36ba4296154d52be25945ca4ab58b9c8da8a71a756ec96a449c804578fb5abcc",
+      "portions": {
+        "model": "SigLIP B/16, zero-shot and reviewed training crops",
+        "vision": "models/portion-vision.onnx",
+        "vision_sha256": "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058",
+        "reference": "models/portion-reference.npz",
+        "reference_sha256": "a39a89f1667f2b6954249b59b4f047aaff009f88a1775e68631965ed8575ce21",
+        "background_margin": 0.032,
+        "scene_background_margin": 0.06
+      },
+      "tiled_classes": [
+        "banana"
+      ],
+      "recovery": {
+        "weights": "models/fruit.pt",
+        "sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
+        "imgsz": 640,
+        "nms_iou": 0.5,
+        "device": "cpu",
+        "confidence": 0.55,
+        "classes": [
+          "pear"
+        ]
+      }
+    },
+    "elapsed_seconds": 2.151
+  }
+]

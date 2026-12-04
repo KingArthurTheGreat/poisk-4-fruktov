@@ -72,6 +72,19 @@ def inspect_manifest(manifest):
             raw = image_path.read_bytes()
             image = decode(raw)
             labels = read_labels(label_path)
+            if "fractions" in row:
+                parts = row["fractions"]
+                if (
+                    not isinstance(parts, list)
+                    or len(parts) != len(labels)
+                    or any(
+                        type(v) not in (int, float) or v not in (0.25, 0.5, 0.75, 1)
+                        for v in parts
+                    )
+                ):
+                    raise ValueError(
+                        "Для каждой рамки нужна доля 0.25, 0.5, 0.75 или 1"
+                    )
             pixel_key = (image.size, hashlib.sha256(image.tobytes()).digest())
             if pixel_key in pixels_seen:
                 errors.append(f"Дубликат изображения {row['image']}")

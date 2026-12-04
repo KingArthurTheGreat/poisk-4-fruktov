@@ -37,7 +37,11 @@ def serve(port, database):
             cwd=ROOT,
             stdout=logs,
             stderr=logs,
-            env=dict(os.environ, FRUIT_DB=str(database)),
+            env=dict(
+                os.environ,
+                FRUIT_DB=str(database),
+                FRUIT_PHOTOS=str(database.parent / "photos"),
+            ),
         )
         try:
             for _ in range(150):
@@ -68,10 +72,12 @@ def verify_display(page, scene):
         scene["width"],
         scene["height"],
     ]
-    assert int(page.locator("#total").inner_text()) == len(scene["detections"])
-    assert list(map(int, page.locator("#stats b").all_text_contents())) == [
-        scene["counts"][key] for key in CLASSES.values()
-    ]
+    assert float(page.locator("#total").inner_text().replace(",", ".")) == sum(
+        scene["counts"].values()
+    )
+    assert [
+        float(v.replace(",", ".")) for v in page.locator("#stats b").all_text_contents()
+    ] == [scene["counts"][key] for key in CLASSES.values()]
     assert scene["counts"] == counts(scene["detections"])
     labels = {
         "apple": "Яблоко",
@@ -125,6 +131,15 @@ def run(out, database, channel):
         saved = []
         with serve(port, database) as (url, first_pid):
             page.goto(url)
+            page.select_option("#sample", "images-2.jpeg")
+            with page.expect_response(
+                lambda r: r.url.endswith("/api/analyze"), timeout=120000
+            ) as event:
+                page.locator("#demo").click()
+            assert event.value.ok
+            example = event.value.json()
+            assert example["filename"] == "images-2.jpeg"
+            verify_display(page, example)
             for relative in [
                 "examples/edge.png",
                 "examples/orange.png",

@@ -12,3 +12,16 @@ runs/
 data/prepared*/
 data/official/
 reports/check-latest/
+photo-examples/
+models/portion-vision.onnx
+
+# Original uploads are versioned in data/training-supplement/images/.
+/images.jpeg
+/images-2.jpeg
+/images-3.jpeg
+
+# Local credentials and per-machine configuration.
+.env
+.env.*
+!.env.example
+kaggle.json

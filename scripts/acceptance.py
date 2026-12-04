@@ -19,7 +19,9 @@ if not a.verify_restart:
         r = client.post("/api/analyze", files={"file": (name, path.read_bytes())})
         r.raise_for_status()
         scene = r.json()
-        assert sum(scene["counts"].values()) == len(scene["detections"])
+        assert sum(scene["counts"].values()) == sum(
+            d.get("fraction", 1) for d in scene["detections"]
+        )
         assert len(scene["counts"]) == 4
         saved = client.post("/api/scenes/" + scene["id"] + "/save")
         saved.raise_for_status()

@@ -1,0 +1,415 @@
+{
+  "created_at": "2026-12-04T19:31:50.652232+00:00",
+  "config": {
+    "weights": "models/fruit4-kaggle.pt",
+    "confidence": 0.35,
+    "nms_iou": 0.5,
+    "imgsz": 320,
+    "device": "cpu",
+    "status": "YOLO11m trained on Kaggle, diverse fine-tune; calibrated on public validation",
+    "sha256": "36ba4296154d52be25945ca4ab58b9c8da8a71a756ec96a449c804578fb5abcc",
+    "portions": {
+      "model": "SigLIP B/16, zero-shot and reviewed training crops",
+      "vision": "models/portion-vision.onnx",
+      "vision_sha256": "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058",
+      "reference": "models/portion-reference.npz",
+      "reference_sha256": "a39a89f1667f2b6954249b59b4f047aaff009f88a1775e68631965ed8575ce21",
+      "background_margin": 0.032,
+      "scene_background_margin": 0.06
+    },
+    "tiled_classes": [
+      "banana"
+    ],
+    "recovery": {
+      "weights": "models/fruit.pt",
+      "sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
+      "imgsz": 640,
+      "nms_iou": 0.5,
+      "device": "cpu",
+      "confidence": 0.55,
+      "classes": [
+        "pear"
+      ]
+    },
+    "frozen_at": "2026-12-04T19:28:21.239816+00:00"
+  },
+  "config_sha256": "3de724fe78ed40644997529d945ed5ce1eaf7ecdc9bc29ecfa8e59fc94401bb8",
+  "csv_sha256": "dc78f808deca41bba4ffb804003f36837b5df7ec9a1d72f3fadd0c2253b0d792",
+  "elapsed_seconds": 25.025720875011757,
+  "hardware": {
+    "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M3",
+    "ram_gib": 16.0
+  },
+  "photos": 7,
+  "errors": 1,
+  "records": [
+    {
+      "photo_id": "apple.jpg",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "bfbaf6828607d9b94fb54056877497ac32926aa75c09de4abd61bc05ba24e2a7",
+      "detections": [
+        {
+          "class_id": 1,
+          "label": "apple",
+          "confidence": 0.7725085020065308,
+          "bbox": [
+            248.5706024169922,
+            250.5010986328125,
+            2188.5732421875,
+            2131.6142578125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        }
+      ],
+      "counts": {
+        "apple": 1.0,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0
+      },
+      "width": 2418,
+      "height": 2192,
+      "photo_files": {
+        "raw": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/raw/apple.jpg",
+        "marked": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/marked/apple.jpg.jpg"
+      }
+    },
+    {
+      "photo_id": "banana.png",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "1f374263ac83c4a04bff527978a7aa7430d6f17ddc333075d9f94d7aaddace98",
+      "detections": [
+        {
+          "class_id": 2,
+          "label": "banana",
+          "confidence": 0.6253772377967834,
+          "bbox": [
+            0,
+            272.4455871582031,
+            1398.874755859375,
+            2302.52685546875
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 2,
+          "label": "banana",
+          "confidence": 0.3688082695007324,
+          "bbox": [
+            1036.56494140625,
+            91.73693084716797,
+            1900.9818115234375,
+            2052.546875
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        }
+      ],
+      "counts": {
+        "apple": 0,
+        "banana": 2.0,
+        "pear": 0,
+        "orange": 0
+      },
+      "width": 1903,
+      "height": 2331,
+      "photo_files": {
+        "raw": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/raw/banana.png",
+        "marked": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/marked/banana.png.jpg"
+      }
+    },
+    {
+      "photo_id": "broken.jpg",
+      "status": "read_error",
+      "error": "Не удалось прочитать изображение JPEG/PNG",
+      "input_sha256": "ad2909aaefea4ab1f805df34d3167e0c8ac62edb275f4cb791561da9416cb828",
+      "detections": null,
+      "counts": null
+    },
+    {
+      "photo_id": "mixed.jpg",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "0e1fb43713db44525d6a0cf6f04d487b23e98f25ccad750273a4ebecd773a5cc",
+      "detections": [
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9174997806549072,
+          "bbox": [
+            927.9690551757812,
+            409.461181640625,
+            1237.5526123046875,
+            692.3810424804688
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 1,
+          "label": "apple",
+          "confidence": 0.8683147430419922,
+          "bbox": [
+            373.0475769042969,
+            31.016063690185547,
+            661.7380981445312,
+            302.669921875
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 1,
+          "label": "apple",
+          "confidence": 0.8573790788650513,
+          "bbox": [
+            23.948644638061523,
+            30.61487579345703,
+            313.62347412109375,
+            303.50970458984375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.7629305124282837,
+          "bbox": [
+            709.4883422851562,
+            501.97552490234375,
+            986.4265747070312,
+            742.090087890625
+          ],
+          "fraction": 0.5,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 2,
+          "label": "banana",
+          "confidence": 0.46431034803390503,
+          "bbox": [
+            693.2360229492188,
+            37.42061996459961,
+            815.249755859375,
+            398.58538818359375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 2,
+          "label": "banana",
+          "confidence": 0.41752323508262634,
+          "bbox": [
+            910.3781127929688,
+            20.744447708129883,
+            1026.69482421875,
+            382.4264831542969
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 2,
+          "label": "banana",
+          "confidence": 0.3908378481864929,
+          "bbox": [
+            855.7740478515625,
+            67.47916412353516,
+            952.8214111328125,
+            379.558349609375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.3817404806613922,
+          "bbox": [
+            845.7205810546875,
+            585.9288330078125,
+            1116.51953125,
+            784.1918334960938
+          ],
+          "fraction": 0.25,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        }
+      ],
+      "counts": {
+        "apple": 2.0,
+        "banana": 3.0,
+        "pear": 0,
+        "orange": 1.75
+      },
+      "width": 1400,
+      "height": 800,
+      "photo_files": {
+        "raw": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/raw/mixed.jpg",
+        "marked": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/marked/mixed.jpg.jpg"
+      }
+    },
+    {
+      "photo_id": "no-fruit.jpg",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+      "detections": [],
+      "counts": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0
+      },
+      "width": 810,
+      "height": 1080,
+      "photo_files": {
+        "raw": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/raw/no-fruit.jpg",
+        "marked": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/marked/no-fruit.jpg.jpg"
+      }
+    },
+    {
+      "photo_id": "orange.jpg",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "910507f86190fb6f25142b6eb78be9fcbfdc9f6bd2d6d38a291664ddccf7feb7",
+      "detections": [
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.8411341905593872,
+          "bbox": [
+            1330.2183837890625,
+            70.81979370117188,
+            3001.51806640625,
+            1680.07666015625
+          ],
+          "fraction": 0.5,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.7424054145812988,
+          "bbox": [
+            994.4937133789062,
+            1126.25439453125,
+            2327.20751953125,
+            2165.5380859375
+          ],
+          "fraction": 0.25,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.7122817039489746,
+          "bbox": [
+            45.58531188964844,
+            603.9180908203125,
+            1534.8927001953125,
+            1849.8623046875
+          ],
+          "fraction": 0.5,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.5852019786834717,
+          "bbox": [
+            2253.602294921875,
+            819.5390014648438,
+            3441.47998046875,
+            2062.0830078125
+          ],
+          "fraction": 0.25,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        }
+      ],
+      "counts": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 0,
+        "orange": 1.5
+      },
+      "width": 3520,
+      "height": 2260,
+      "photo_files": {
+        "raw": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/raw/orange.jpg",
+        "marked": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/marked/orange.jpg.jpg"
+      }
+    },
+    {
+      "photo_id": "pear.jpg",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "8f1549b1cd91fcfcb812fff72d16b869d66470290b60133edead23d6a187fe53",
+      "detections": [
+        {
+          "class_id": 3,
+          "label": "pear",
+          "confidence": 0.915450930595398,
+          "bbox": [
+            282.84942626953125,
+            354.5902099609375,
+            573.0486450195312,
+            860.22607421875
+          ],
+          "detector_source": "recovery_yolo",
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 3,
+          "label": "pear",
+          "confidence": 0.8770402073860168,
+          "bbox": [
+            72.27339172363281,
+            445.2361145019531,
+            316.0987243652344,
+            924.9407958984375
+          ],
+          "detector_source": "recovery_yolo",
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        }
+      ],
+      "counts": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 2.0,
+        "orange": 0
+      },
+      "width": 640,
+      "height": 975,
+      "photo_files": {
+        "raw": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/raw/pear.jpg",
+        "marked": "/Users/arthur/Projects/CV/photo-examples/batch/35c8b29c6a5d/marked/pear.jpg.jpg"
+      }
+    }
+  ]
+}

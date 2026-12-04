@@ -1,14 +1,28 @@
 """Single-process local API. Only explicitly saved scenes enter SQLite."""
 
 import json
+import os
 import threading
 from collections import OrderedDict
+from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
 
-from app.core import ROOT, Detector, Store, analyze
+from app.core import CLASSES, ROOT, Detector, Store, analyze, counts
+from app.photo_files import archive_scene
+
+
+class Mark(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
+    index: int | None = Field(default=None, ge=0)
+    class_id: Literal[1, 2, 3, 4]
+    fraction: Literal[0.25, 0.5, 0.75, 1]
+    bbox: tuple[float, float, float, float]
+
 
 app = FastAPI(title="Поиск 4 фруктов")
 app.mount("/static", StaticFiles(directory=ROOT / "app/static"), name="static")
@@ -37,6 +51,25 @@ def demo_photo():
     return FileResponse(ROOT / "data/examples/table.jpg", media_type="image/jpeg")
 
 
+SAMPLES = {
+    "table.jpg": "data/examples/table.jpg",
+    "pear.jpg": "data/demo/pear.jpg",
+    "orange.jpg": "data/demo/orange.jpg",
+    "mixed.jpg": "data/demo/mixed.jpg",
+    **{
+        name: f"data/training-supplement/images/{name}"
+        for name in ("images.jpeg", "images-2.jpeg", "images-3.jpeg")
+    },
+}
+
+
+@app.get("/samples/{name}", include_in_schema=False)
+def sample_photo(name: str):
+    if name not in SAMPLES:
+        raise HTTPException(404, "Пример не найден")
+    return FileResponse(ROOT / SAMPLES[name], media_type="image/jpeg")
+
+
 @app.post("/api/analyze")
 def process(file: UploadFile):
     raw = file.file.read(20 * 1024**2 + 1)
@@ -47,6 +80,7 @@ def process(file: UploadFile):
         scene, image = analyze(raw, file.filename or "photo", runtime)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+    archive_scene(scene, raw, image)
     with draft_lock:
         drafts[scene["id"]] = (scene, image)
         while (
@@ -67,11 +101,50 @@ def lookup(scene_id):
 
 
 @app.post("/api/scenes/{id}/save")
-def save(id: str):
+def save(id: str, marks: list[Mark] | None = None):
     with draft_lock:
         if id not in drafts:
             return lookup(id)[0]
         scene, image = drafts[id]
+        if marks is not None:
+            if len(marks) > 600:
+                raise HTTPException(422, "Максимум 600 рамок")
+            items, seen = [], set()
+            for mark in marks:
+                l, t, r, b = mark.bbox
+                if not (0 <= l < r <= scene["width"] and 0 <= t < b <= scene["height"]):
+                    raise HTTPException(422, "Рамка выходит за границы кадра")
+                if mark.index is None:
+                    items.append(
+                        {
+                            "class_id": mark.class_id,
+                            "label": CLASSES[mark.class_id],
+                            "confidence": None,
+                            "bbox": list(mark.bbox),
+                            "fraction": mark.fraction,
+                            "fraction_source": "manual",
+                            "source": "manual",
+                        }
+                    )
+                    continue
+                if mark.index >= len(scene["detections"]) or mark.index in seen:
+                    raise HTTPException(422, "Недопустимый номер исходной рамки")
+                seen.add(mark.index)
+                old = scene["detections"][mark.index]
+                if old["class_id"] != mark.class_id or list(mark.bbox) != old["bbox"]:
+                    raise HTTPException(
+                        422, "Для новой рамки используйте ручное добавление"
+                    )
+                item = dict(old)
+                if old.get("fraction", 1) != mark.fraction:
+                    item.update(
+                        fraction=mark.fraction,
+                        fraction_source="manual",
+                        review_fraction=False,
+                    )
+                items.append(item)
+            scene = dict(scene, detections=items, counts=counts(items))
+            archive_scene(scene, None, image)
         store.save(scene, image)
         del drafts[id]
         return scene
@@ -110,3 +183,16 @@ def image(id: str):
     with draft_lock:
         pair = drafts.get(id)
     return Response((pair or lookup(id))[1], media_type="image/png")
+
+
+@app.get("/api/scenes/{id}/photo/{kind}")
+def photo_attachment(id: str, kind: Literal["raw", "marked"]):
+    scene, oriented = lookup(id)
+    directory = (
+        Path(os.environ.get("FRUIT_PHOTOS", ROOT / "photo-examples/scenes")) / id
+    )
+    if not (directory / "scene.json").is_file():
+        archive_scene(scene, oriented, oriented)
+    paths = json.loads((directory / "scene.json").read_text())
+    target = directory / paths[kind + "_file"]
+    return FileResponse(target, filename=f"{id}-{kind}{target.suffix}")

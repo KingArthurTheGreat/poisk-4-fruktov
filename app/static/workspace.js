@@ -35,6 +35,14 @@ const dateFormat = new Intl.DateTimeFormat("ru-RU", {
 let current = null;
 let photo = null;
 let busy = false;
+let savedScene = false;
+let edited = false;
+let adding = false;
+let drag = null;
+const fractions = new Map([[1, "1"], [0.75, "¾"], [0.5, "½"], [0.25, "¼"]]);
+const amount = new Intl.NumberFormat("ru-RU", {maximumFractionDigits: 2});
+const total = (scene) => Object.values(scene.counts).reduce((a,b) => a+b, 0);
+const certainty = (d) => d.confidence == null ? "вручную" : (d.confidence * 100).toFixed(1) + "%";
 
 function element(tag, value, cssClass) {
   const node = document.createElement(tag);
@@ -69,7 +77,7 @@ function showCounts(counts) {
         element("span", fruit.name, "fruit-name"),
         element("small", label, "fruit-code"),
       );
-      row.append(swatch, caption, element("b", counts?.[label] ?? "—"));
+      row.append(swatch, caption, element("b", counts ? amount.format(counts[label]) : "—"));
       return row;
     }),
   );
@@ -83,10 +91,11 @@ function draw() {
   const scale = Math.max(0.55, Math.max(current.width, current.height) / 800);
   ctx.font = `600 ${14 * scale}px Arial`;
   ctx.lineWidth = 2.5 * scale;
-  for (const detection of current.detections) {
+  const compact = current.detections.length >= 15;
+  for (const [index, detection] of current.detections.entries()) {
     const [left, top, right, bottom] = detection.bbox;
     const { singular, stroke } = classes[detection.label];
-    const label = `${singular} · ${(detection.confidence * 100).toFixed(1)}%`;
+    const label = compact ? String(index + 1) : `${singular} · ${fractions.get(detection.fraction ?? 1)} · ${certainty(detection)}`;
     const width = ctx.measureText(label).width + 10 * scale;
     const height = 22 * scale;
     const x = Math.max(0, Math.min(left, current.width - width));
@@ -101,21 +110,39 @@ function draw() {
 }
 
 function showDetails(detections) {
-  byId("object-panel").hidden = !detections.length;
+  byId("object-panel").hidden = false;
+  byId("edit-marks").hidden = savedScene;
   byId("object-count").textContent = detections.length;
   const table = element("table");
   const headings = table.createTHead().insertRow();
-  for (const title of ["Класс", "Уверенность", "Рамка (x₁, y₁, x₂, y₂), px"])
+  for (const title of ["Класс", "Уверенность", "Рамка (x₁, y₁, x₂, y₂), px", "Доля"])
     headings.append(element("th", title));
   const body = table.createTBody();
-  for (const d of detections) {
+  for (const [index, d] of detections.entries()) {
     const row = body.insertRow();
     for (const value of [
       classes[d.label].singular,
-      `${(d.confidence * 100).toFixed(1)}%`,
+      certainty(d),
       d.bbox.join(", "),
     ])
       row.insertCell().textContent = value;
+    if (detections.length >= 15) row.cells[0].dataset.number = index + 1;
+    const cell = row.insertCell();
+    if (savedScene) {
+      cell.textContent = fractions.get(d.fraction ?? 1);
+    } else {
+      const field = element("select");
+      field.setAttribute("aria-label", "Доля " + classes[d.label].singular);
+      for (const [value,name] of fractions) field.add(new Option(name,value));
+      field.value = d.fraction ?? 1;
+      field.onchange = () => { d.fraction = Number(field.value); d.review_fraction = false; updateDraft(); };
+      cell.append(field);
+      if (d.review_fraction) cell.append(element("small","Сверьте долю","review-note"));
+      const remove = element("button","Убрать","remove-mark");
+      remove.type = "button";
+      remove.onclick = () => { current.detections.splice(current.detections.indexOf(d),1); updateDraft(); };
+      row.insertCell().append(remove);
+    }
   }
   byId("details").replaceChildren(table);
 }
@@ -125,7 +152,11 @@ async function display(scene, saved) {
   image.src = scene.image_url;
   await image.decode();
   photo = image;
-  current = scene;
+  current = structuredClone(scene);
+  if (!saved) current.detections.forEach((d,i) => {d.index = i;});
+  savedScene = saved;
+  edited = false;
+  setAdding(false);
   const canvas = byId("canvas");
   canvas.width = scene.width;
   canvas.height = scene.height;
@@ -135,8 +166,11 @@ async function display(scene, saved) {
   byId("boxes").checked = true;
   draw();
   showCounts(scene.counts);
-  showDetails(scene.detections);
-  byId("total").textContent = scene.detections.length;
+  showDetails(current.detections);
+  byId("total").textContent = amount.format(total(scene));
+  for (const kind of ["raw", "marked"]) {
+    const link = byId(kind+"-link"); link.hidden = !saved; link.href = `/api/scenes/${scene.id}/photo/${kind}`;
+  }
   byId("filename").textContent = scene.filename;
   byId("meta").textContent =
     `${scene.width} × ${scene.height} · ${scene.elapsed_seconds.toLocaleString("ru-RU")} с`;
@@ -161,14 +195,14 @@ async function display(scene, saved) {
 async function task(operation) {
   if (busy) return;
   busy = true;
-  byId("file").disabled = byId("demo").disabled = true;
+  byId("file").disabled = byId("sample").disabled = byId("demo").disabled = true;
   try {
     await operation();
   } catch (error) {
     status(error.message, true);
   } finally {
     busy = false;
-    byId("file").disabled = byId("demo").disabled = false;
+    byId("file").disabled = byId("sample").disabled = byId("demo").disabled = false;
     byId("file").value = "";
   }
 }
@@ -199,7 +233,7 @@ async function history() {
       element("b", scene.filename),
       element(
         "small",
-        `${dateFormat.format(new Date(scene.created_at))} МСК · плодов ${scene.detections.length}`,
+        `${dateFormat.format(new Date(scene.created_at))} МСК · плодов ${amount.format(total(scene))}`,
       ),
     );
     button.append(thumb, caption);
@@ -220,17 +254,33 @@ byId("file").onchange = (event) => {
   const file = event.target.files[0];
   if (file) task(() => analyze(file));
 };
+const sample = byId("sample");
+sample.onchange = () => {
+  if (byId("placeholder").hidden) return;
+  const preview = document.querySelector("#placeholder img");
+  preview.alt = sample.selectedOptions[0].textContent;
+  preview.onload = () => {
+    byId("meta").textContent = `JPEG · ${preview.naturalWidth} × ${preview.naturalHeight}`;
+  };
+  preview.src = "/samples/" + encodeURIComponent(sample.value);
+  byId("filename").textContent = preview.alt;
+};
 byId("demo").onclick = () =>
   task(async () => {
-    const response = await fetch("/demo.jpg");
+    const name = sample.value;
+    const response = await fetch("/samples/" + encodeURIComponent(name));
     if (!response.ok) throw new Error("Не удалось открыть пример.");
-    await analyze(
-      new File([await response.blob()], "table.jpg", { type: "image/jpeg" }),
-    );
+    await analyze(new File([await response.blob()], name, { type: "image/jpeg" }));
   });
 byId("save").onclick = () =>
   task(async () => {
-    await api(`/api/scenes/${current.id}/save`, { method: "POST" });
+    const options = {method:"POST"};
+    if (edited) {
+      options.headers = {"Content-Type":"application/json"};
+      options.body = JSON.stringify(current.detections.map(d => ({index:d.index??null, class_id:d.class_id, bbox:d.bbox, fraction:d.fraction??1})));
+    }
+    const scene = await api(`/api/scenes/${current.id}/save`, options);
+    await display(scene,true);
     byId("save").disabled = true;
     byId("save-label").textContent = "Сцена сохранена";
     byId("export").hidden = false;
@@ -250,3 +300,53 @@ function updateNavigation() {
 }
 window.addEventListener("hashchange", updateNavigation);
 updateNavigation();
+
+function setAdding(enabled) {
+  adding = enabled; drag = null;
+  byId("canvas").classList.toggle("drawing", enabled);
+  byId("add-mark").textContent = enabled ? "Отмена" : "Добавить рамку";
+}
+function updateDraft() {
+  edited = true;
+  current.counts = Object.fromEntries(Object.keys(classes).map(key => [key,0]));
+  for (const d of current.detections) current.counts[d.label] += d.fraction ?? 1;
+  byId("total").textContent = amount.format(total(current));
+  byId("boxes").disabled = !current.detections.length;
+  byId("boxes").checked = true;
+  showCounts(current.counts); showDetails(current.detections); draw();
+  status("Подсчёт обновлён. Сохраните сцену для выгрузки.");
+}
+byId("add-mark").onclick = () => {
+  if (savedScene || !current) return;
+  setAdding(!adding);
+  if (adding) {
+    status("На фотографии обведите видимую часть одного плода.");
+    byId("canvas").scrollIntoView({block:"center", behavior:"instant"});
+  } else draw();
+};
+const canvas = byId("canvas");
+function point(event) {
+  const box = canvas.getBoundingClientRect();
+  return [Math.max(0, Math.min(canvas.width, (event.clientX-box.left)*canvas.width/box.width)),
+          Math.max(0, Math.min(canvas.height, (event.clientY-box.top)*canvas.height/box.height))];
+}
+canvas.onpointerdown = (e) => {
+  if (!adding || busy) return;
+  e.preventDefault(); canvas.setPointerCapture(e.pointerId); drag = point(e);
+};
+canvas.onpointermove = (e) => {
+  if (!drag) return;
+  draw(); const [x,y] = point(e); const ctx = canvas.getContext("2d");
+  ctx.strokeStyle = "#163c29"; ctx.lineWidth = Math.max(2,canvas.width/300);
+  ctx.strokeRect(drag[0],drag[1],x-drag[0],y-drag[1]);
+};
+canvas.onpointerup = (e) => {
+  if (!drag) return;
+  const [x,y] = point(e), [sx,sy] = drag; drag = null;
+  if (Math.abs(x-sx)<2 || Math.abs(y-sy)<2) { draw(); return; }
+  const label = byId("mark-class").value;
+  current.detections.push({label, class_id:Object.keys(classes).indexOf(label)+1, confidence:null,
+    fraction:Number(byId("mark-part").value), bbox:[Math.min(sx,x),Math.min(sy,y),Math.max(sx,x),Math.max(sy,y)].map(Math.round)});
+  setAdding(false); updateDraft();
+};
+canvas.onpointercancel = () => {drag=null; draw();};

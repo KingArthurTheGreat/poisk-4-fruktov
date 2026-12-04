@@ -1,0 +1,2 @@
+# CSV exports retain their recorded byte checksums, including CRLF line endings.
+exports/*.csv -text whitespace=trailing-space,cr-at-eol

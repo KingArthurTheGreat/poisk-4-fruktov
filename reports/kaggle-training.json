@@ -1,0 +1,433 @@
+{
+  "preliminary": {
+    "notebook": "https://www.kaggle.com/code/kingarthurthegreat/poisk-4-fruktov-yolo11",
+    "version": 3,
+    "epochs_completed": 8,
+    "report": {
+      "model": "YOLO11m",
+      "initial_sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
+      "initial_url": "https://huggingface.co/Piyu12/fruit-veg-yolo11m-detector/resolve/82c9865261175e778ba5641cf8560b5d10439ec6/best.pt",
+      "sha256": "3223332080a11443372e762b7654005e2c99c24ddc4d4fad9e2c13eeb1202510",
+      "names": [
+        "apple",
+        "banana",
+        "pear",
+        "orange"
+      ],
+      "split_sha256": "0711d97268b4dddc8298216249d0cd43a8593aa9d25e7af3d6ae6fcf63436de0",
+      "public_counts": {
+        "train": {
+          "photos": 428,
+          "images_by_source": {
+            "fruit": 240,
+            "pear": 188
+          },
+          "objects": {
+            "apple": 156,
+            "banana": 169,
+            "orange": 140,
+            "pear": 2161
+          }
+        },
+        "val": {
+          "photos": 105,
+          "images_by_source": {
+            "fruit": 57,
+            "pear": 48
+          },
+          "objects": {
+            "apple": 35,
+            "banana": 37,
+            "orange": 40,
+            "pear": 570
+          }
+        }
+      },
+      "epochs_requested": 8,
+      "imgsz": 320,
+      "seed": 42,
+      "freeze": 10,
+      "torch": "2.11.0+cpu",
+      "ultralytics": "8.4.226",
+      "python": "3.13.18",
+      "device": "cpu",
+      "public_val": {
+        "mAP50": 0.8879620596375496,
+        "mAP50_95": 0.5940818192191502,
+        "AP50_95_by_class": {
+          "apple": 0.7511081751598438,
+          "banana": 0.5033601843871203,
+          "pear": 0.41449337966873234,
+          "orange": 0.7073655376609038
+        }
+      }
+    },
+    "candidate": "runs/kaggle/3223332080a11443372e762b7654005e2c99c24ddc4d4fad9e2c13eeb1202510/candidate.json",
+    "same_annotated_validation_local": {
+      "clean": {
+        "mAP50": 0.8225394042961907,
+        "mAP50_95": 0.5425312901016299,
+        "AP50_95_by_class": {
+          "apple": 0.6723033203013408,
+          "banana": 0.5036476482979098,
+          "pear": 0.4144933961700724,
+          "orange": 0.5796807956371968
+        }
+      },
+      "dark": {
+        "mAP50": 0.8208468870041388,
+        "mAP50_95": 0.5321028506728084,
+        "AP50_95_by_class": {
+          "apple": 0.6484143942041853,
+          "banana": 0.48524504807831537,
+          "pear": 0.41570355915979534,
+          "orange": 0.5790484012489377
+        }
+      },
+      "overexposed": {
+        "mAP50": 0.6762274623038415,
+        "mAP50_95": 0.4400948410452311,
+        "AP50_95_by_class": {
+          "apple": 0.5953680923748841,
+          "banana": 0.4047645708583853,
+          "pear": 0.24979193513213657,
+          "orange": 0.5104547658155184
+        }
+      },
+      "glare": {
+        "mAP50": 0.8040058906244129,
+        "mAP50_95": 0.5202044068391037,
+        "AP50_95_by_class": {
+          "apple": 0.6691798071210575,
+          "banana": 0.42115552287271785,
+          "pear": 0.41185787534990786,
+          "orange": 0.5786244220127313
+        }
+      },
+      "motion_blur": {
+        "mAP50": 0.7439684764726682,
+        "mAP50_95": 0.47254346559362476,
+        "AP50_95_by_class": {
+          "apple": 0.6600100520718483,
+          "banana": 0.4492719086177287,
+          "pear": 0.2320063421174182,
+          "orange": 0.5488855595675037
+        }
+      },
+      "defocus": {
+        "mAP50": 0.757615672406911,
+        "mAP50_95": 0.49599705691409623,
+        "AP50_95_by_class": {
+          "apple": 0.6766088214946289,
+          "banana": 0.4482942529402731,
+          "pear": 0.2697010265022447,
+          "orange": 0.5893841267192386
+        }
+      },
+      "noise_jpeg": {
+        "mAP50": 0.7473353573356496,
+        "mAP50_95": 0.46278338923294154,
+        "AP50_95_by_class": {
+          "apple": 0.6234088280889128,
+          "banana": 0.40116627944993566,
+          "pear": 0.2743661193533238,
+          "orange": 0.552192330039594
+        }
+      }
+    }
+  },
+  "robust": {
+    "notebook": "https://www.kaggle.com/code/kingarthurthegreat/poisk-4-fruktov-yolo11-robust",
+    "version": 1,
+    "epochs_completed": 8,
+    "report": {
+      "model": "YOLO11m",
+      "stress_val": {
+        "dark": {
+          "mAP50": 0.8662955783189701,
+          "mAP50_95": 0.5784351035149513
+        },
+        "overexposed": {
+          "mAP50": 0.7512587011615652,
+          "mAP50_95": 0.474081012758585
+        },
+        "glare": {
+          "mAP50": 0.864945201471407,
+          "mAP50_95": 0.5728008895661783
+        },
+        "motion_blur": {
+          "mAP50": 0.7791554737906171,
+          "mAP50_95": 0.5079788423091243
+        },
+        "defocus": {
+          "mAP50": 0.8211693575205187,
+          "mAP50_95": 0.5501170439636136
+        },
+        "noise_jpeg": {
+          "mAP50": 0.8066339703166295,
+          "mAP50_95": 0.5352638898420476
+        }
+      },
+      "extra_train_photos": 107,
+      "quality_sha256": "aa6c51f25f8195cc1f9233954676b4d9fbf516f0961347aed2e0bb6298ee663c",
+      "initial_sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
+      "initial_url": "https://huggingface.co/Piyu12/fruit-veg-yolo11m-detector/resolve/82c9865261175e778ba5641cf8560b5d10439ec6/best.pt",
+      "sha256": "41616d0086b824deabd4398f616539f9b1ad3b3caf79659fa350fa4e5550784c",
+      "names": [
+        "apple",
+        "banana",
+        "pear",
+        "orange"
+      ],
+      "split_sha256": "6f6cd0199fbcd93bff7734cc300a7883374fc50ee2f9862bc645a19e13c3aa9e",
+      "public_counts": {
+        "train": {
+          "photos": 427,
+          "images_by_source": {
+            "fruit": 239,
+            "pear": 188
+          },
+          "objects": {
+            "apple": 169,
+            "banana": 169,
+            "orange": 169,
+            "pear": 2161
+          }
+        },
+        "val": {
+          "photos": 105,
+          "images_by_source": {
+            "fruit": 57,
+            "pear": 48
+          },
+          "objects": {
+            "apple": 41,
+            "banana": 37,
+            "orange": 49,
+            "pear": 570
+          }
+        }
+      },
+      "epochs_requested": 8,
+      "imgsz": 320,
+      "seed": 42,
+      "freeze": 10,
+      "torch": "2.11.0+cpu",
+      "ultralytics": "8.4.226",
+      "python": "3.13.18",
+      "device": "cpu",
+      "public_val": {
+        "mAP50": 0.8720897769760636,
+        "mAP50_95": 0.5705381758398902,
+        "AP50_95_by_class": {
+          "apple": 0.6100962921975409,
+          "banana": 0.525834094088925,
+          "pear": 0.4425262786669412,
+          "orange": 0.7036960384061536
+        }
+      }
+    },
+    "candidate": "runs/kaggle/41616d0086b824deabd4398f616539f9b1ad3b3caf79659fa350fa4e5550784c/candidate.json",
+    "public_detector_operating_point": {
+      "selected": {
+        "imgsz": 320,
+        "nms_iou": 0.5,
+        "confidence": 0.3
+      },
+      "macro_f1": 0.8363147021984437
+    },
+    "cloud_photo_pairs": 1269,
+    "paired_photo_dir": "photo-examples/training",
+    "paired_photo_zip": "photo-examples/photo-examples.zip"
+  },
+  "diverse": {
+    "notebook": "https://www.kaggle.com/code/kingarthurthegreat/poisk-4-fruktov-yolo11-diverse",
+    "version": 1,
+    "epochs_completed": 3,
+    "report": {
+      "model": "YOLO11m",
+      "supplement": {
+        "photos": 65,
+        "sha256": "c9d8a4ce1484bc06bcc34e3d964deae48424da65ee2444667a5b49b091d12378",
+        "previous_weights": "41616d0086b824deabd4398f616539f9b1ad3b3caf79659fa350fa4e5550784c"
+      },
+      "stress_val": {
+        "dark": {
+          "mAP50": 0.8226017220460478,
+          "mAP50_95": 0.5175410546923024
+        },
+        "overexposed": {
+          "mAP50": 0.7108535864542174,
+          "mAP50_95": 0.4270530751277143
+        },
+        "glare": {
+          "mAP50": 0.8403903005253797,
+          "mAP50_95": 0.517288852740822
+        },
+        "motion_blur": {
+          "mAP50": 0.7449518512940608,
+          "mAP50_95": 0.4533389406559595
+        },
+        "defocus": {
+          "mAP50": 0.7943071438815084,
+          "mAP50_95": 0.49447688936161854
+        },
+        "noise_jpeg": {
+          "mAP50": 0.7344534305712487,
+          "mAP50_95": 0.4499937757074698
+        }
+      },
+      "extra_train_photos": 58,
+      "quality_sha256": "748e995fc1eebfd699e92aae9c56b6735b3a216e14ce45ccd02bec415955c071",
+      "initial_sha256": "41616d0086b824deabd4398f616539f9b1ad3b3caf79659fa350fa4e5550784c",
+      "initial_url": "Kaggle upstream notebook / fruit-yolo11.zip",
+      "sha256": "36ba4296154d52be25945ca4ab58b9c8da8a71a756ec96a449c804578fb5abcc",
+      "names": [
+        "apple",
+        "banana",
+        "pear",
+        "orange"
+      ],
+      "split_sha256": "84451ba2ac1ea79eff3d92e6bc5f6255c52938fbb48d61e75b4b98fcfcfcaedf",
+      "public_counts": {
+        "train": {
+          "photos": 230,
+          "images_by_source": {
+            "fruit": 108,
+            "pear": 36,
+            "user-provided": 3,
+            "fruits360": 36,
+            "afsananadia": 26,
+            "user-crop": 21
+          },
+          "objects": {
+            "apple": 68,
+            "banana": 613,
+            "orange": 113,
+            "pear": 501
+          }
+        },
+        "val": {
+          "photos": 105,
+          "images_by_source": {
+            "fruit": 57,
+            "pear": 48
+          },
+          "objects": {
+            "apple": 41,
+            "banana": 37,
+            "orange": 49,
+            "pear": 570
+          }
+        }
+      },
+      "epochs_requested": 3,
+      "imgsz": 320,
+      "seed": 42,
+      "freeze": 10,
+      "torch": "2.11.0+cpu",
+      "ultralytics": "8.4.226",
+      "python": "3.13.18",
+      "device": "cpu",
+      "public_val": {
+        "mAP50": 0.8359511808335697,
+        "mAP50_95": 0.51642518335062,
+        "AP50_95_by_class": {
+          "apple": 0.6217211673064468,
+          "banana": 0.40262806175038424,
+          "pear": 0.3651381636674733,
+          "orange": 0.6762133406781758
+        }
+      }
+    },
+    "run_directory": "runs/kaggle/36ba4296154d52be25945ca4ab58b9c8da8a71a756ec96a449c804578fb5abcc",
+    "deployed_config": {
+      "weights": "models/fruit4-kaggle.pt",
+      "confidence": 0.35,
+      "nms_iou": 0.5,
+      "imgsz": 320,
+      "device": "cpu",
+      "status": "YOLO11m trained on Kaggle, diverse fine-tune; calibrated on public validation",
+      "sha256": "36ba4296154d52be25945ca4ab58b9c8da8a71a756ec96a449c804578fb5abcc",
+      "portions": {
+        "model": "SigLIP B/16, zero-shot and reviewed training crops",
+        "vision": "models/portion-vision.onnx",
+        "vision_sha256": "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058",
+        "reference": "models/portion-reference.npz",
+        "reference_sha256": "a39a89f1667f2b6954249b59b4f047aaff009f88a1775e68631965ed8575ce21",
+        "background_margin": 0.032,
+        "scene_background_margin": 0.06
+      },
+      "tiled_classes": [
+        "banana"
+      ],
+      "recovery": {
+        "weights": "models/fruit.pt",
+        "sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
+        "imgsz": 640,
+        "nms_iou": 0.5,
+        "device": "cpu",
+        "confidence": 0.55,
+        "classes": [
+          "pear"
+        ]
+      }
+    },
+    "public_threshold": {
+      "imgsz": 320,
+      "nms_iou": 0.5,
+      "confidence": 0.35,
+      "macro_f1": 0.8121799427844286
+    },
+    "public_operating_metrics": "reports/public-portions.json",
+    "new_scenes": 65,
+    "user_originals_in_train": [
+      "images.jpeg",
+      "images-2.jpeg",
+      "images-3.jpeg"
+    ],
+    "user_scene_predictions_on_training_data": [
+      {
+        "photo": "images.jpeg",
+        "reference_bananas": 10,
+        "predicted_banana_boxes": 8,
+        "quantities": {
+          "apple": 0,
+          "banana": 8.0,
+          "pear": 0,
+          "orange": 0
+        },
+        "matched_banana_boxes_iou50": 8
+      },
+      {
+        "photo": "images-2.jpeg",
+        "reference_bananas": 13,
+        "predicted_banana_boxes": 7,
+        "quantities": {
+          "apple": 0,
+          "banana": 7.0,
+          "pear": 0,
+          "orange": 0
+        },
+        "matched_banana_boxes_iou50": 4
+      },
+      {
+        "photo": "images-3.jpeg",
+        "reference_bananas": 80,
+        "predicted_banana_boxes": 68,
+        "quantities": {
+          "apple": 0,
+          "banana": 68.0,
+          "pear": 0,
+          "orange": 0
+        },
+        "matched_banana_boxes_iou50": 60
+      }
+    ],
+    "paired_photos": 1023,
+    "cloud_image_hashes_verified": 1023,
+    "photo_zip": "photo-examples/diverse/photo-examples.zip",
+    "supplement_archive": "photo-examples/training-supplement.zip",
+    "own_eligible_images": 0
+  }
+}
