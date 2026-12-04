@@ -1,0 +1,45 @@
+{
+  "total": {
+    "photos": 0,
+    "positive": 0,
+    "negative": 0,
+    "objects": {
+      "apple": 0,
+      "banana": 0,
+      "pear": 0,
+      "orange": 0
+    }
+  },
+  "splits": {
+    "train": {
+      "photos": 0,
+      "positive": 0,
+      "negative": 0,
+      "objects": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0
+      }
+    },
+    "val": {
+      "photos": 0,
+      "positive": 0,
+      "negative": 0,
+      "objects": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0
+      }
+    }
+  },
+  "errors": [
+    "Квоты train: photos 0/150, negative 0/30, apple 0/40, banana 0/40, pear 0/40, orange 0/40",
+    "Квоты val: photos 0/50, negative 0/10, apple 0/15, banana 0/15, pear 0/15, orange 0/15",
+    "Квоты total: photos 0/200, negative 0/40, apple 0/60, banana 0/60, pear 0/60, orange 0/60, positive 0/160"
+  ],
+  "passed": false,
+  "manifest_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "dataset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

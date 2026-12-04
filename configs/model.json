@@ -1,0 +1,9 @@
+{
+  "weights": "models/fruit.pt",
+  "confidence": 0.25,
+  "nms_iou": 0.5,
+  "imgsz": 640,
+  "device": "cpu",
+  "status": "public baseline; threshold not validated on own data",
+  "sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19"
+}

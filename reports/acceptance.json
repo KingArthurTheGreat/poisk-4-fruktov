@@ -1,0 +1,122 @@
+{
+  "records": [
+    {
+      "scene": {
+        "schema_version": 1,
+        "id": "1920273f-dfd9-4760-9a62-cfd5900da008",
+        "filename": "apple.jpg",
+        "created_at": "2026-12-04T14:37:39.442051+00:00",
+        "width": 2418,
+        "height": 2192,
+        "image_url": "/api/scenes/1920273f-dfd9-4760-9a62-cfd5900da008/image",
+        "image_sha256": "b60809bdf28305fae98f6e621cfbaa6bd94d4bf8fcb45cfd80225a1fe616ad26",
+        "detections": [
+          {
+            "class_id": 1,
+            "label": "apple",
+            "confidence": 0.7056358456611633,
+            "bbox": [
+              251.31150817871094,
+              252.94781494140625,
+              2156.164306640625,
+              1928.953369140625
+            ]
+          }
+        ],
+        "counts": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "config": {
+          "weights": "models/fruit.pt",
+          "confidence": 0.25,
+          "nms_iou": 0.5,
+          "imgsz": 640,
+          "device": "cpu",
+          "status": "public baseline; threshold not validated on own data",
+          "sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
+          "frozen_at": "2026-12-04T14:32:05.304314+00:00"
+        },
+        "elapsed_seconds": 0.985
+      },
+      "image_sha256": "b60809bdf28305fae98f6e621cfbaa6bd94d4bf8fcb45cfd80225a1fe616ad26"
+    },
+    {
+      "scene": {
+        "schema_version": 1,
+        "id": "8c2cb781-51bb-4257-a9fa-389cf82af9c7",
+        "filename": "banana.png",
+        "created_at": "2026-12-04T14:37:39.808317+00:00",
+        "width": 1903,
+        "height": 2331,
+        "image_url": "/api/scenes/8c2cb781-51bb-4257-a9fa-389cf82af9c7/image",
+        "image_sha256": "7f7acb23ed8d38ce457d594ba8b8273b861b97118d80069f4a2e92f00cf3d1ba",
+        "detections": [
+          {
+            "class_id": 2,
+            "label": "banana",
+            "confidence": 0.5224589705467224,
+            "bbox": [
+              29.545686721801758,
+              9.537178039550781,
+              1899.0574951171875,
+              2268.7734375
+            ]
+          }
+        ],
+        "counts": {
+          "apple": 0,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "config": {
+          "weights": "models/fruit.pt",
+          "confidence": 0.25,
+          "nms_iou": 0.5,
+          "imgsz": 640,
+          "device": "cpu",
+          "status": "public baseline; threshold not validated on own data",
+          "sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
+          "frozen_at": "2026-12-04T14:32:05.304314+00:00"
+        },
+        "elapsed_seconds": 0.346
+      },
+      "image_sha256": "7f7acb23ed8d38ce457d594ba8b8273b861b97118d80069f4a2e92f00cf3d1ba"
+    },
+    {
+      "scene": {
+        "schema_version": 1,
+        "id": "d4b83791-dc37-4035-9878-303477a16220",
+        "filename": "no-fruit.jpg",
+        "created_at": "2026-12-04T14:37:39.967086+00:00",
+        "width": 810,
+        "height": 1080,
+        "image_url": "/api/scenes/d4b83791-dc37-4035-9878-303477a16220/image",
+        "image_sha256": "534d6bfaaf1252eedd4acb0ec42360fda2cdc4ce74bdc88d9e51203369c812e1",
+        "detections": [],
+        "counts": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "config": {
+          "weights": "models/fruit.pt",
+          "confidence": 0.25,
+          "nms_iou": 0.5,
+          "imgsz": 640,
+          "device": "cpu",
+          "status": "public baseline; threshold not validated on own data",
+          "sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
+          "frozen_at": "2026-12-04T14:32:05.304314+00:00"
+        },
+        "elapsed_seconds": 0.144
+      },
+      "image_sha256": "534d6bfaaf1252eedd4acb0ec42360fda2cdc4ce74bdc88d9e51203369c812e1"
+    }
+  ],
+  "restart_verified": true
+}

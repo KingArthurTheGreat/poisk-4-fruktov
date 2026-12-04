@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Фруктоскоп — анализ фотографии</title>
+    <link rel="icon" href="/static/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/workspace.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell top">
+        <a class="brand" href="/"
+          ><img
+            src="/static/mark.svg"
+            alt=""
+            width="34"
+            height="34"
+          />Фруктоскоп</a
+        >
+        <nav aria-label="Рабочее пространство">
+          <a href="#analysis">Анализ</a
+          ><a href="#archive">История <span id="archive-count">0</span></a>
+        </nav>
+        <span class="local"><i></i>Локальный режим</span>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="intro" id="analysis">
+        <div>
+          <h1>Анализ фотографии</h1>
+          <p>Распознавание и подсчёт фруктов в кадре</p>
+        </div>
+        <label class="button primary upload"
+          ><span aria-hidden="true">＋</span> Открыть фото<input
+            id="file"
+            aria-label="Выбрать фотографию"
+            type="file"
+            accept="image/jpeg,image/png"
+        /></label>
+      </div>
+      <div class="workspace">
+        <section class="panel visual">
+          <div class="panel-head">
+            <h2><i class="scan-icon"></i>Просмотр сцены</h2>
+            <label class="toggle"
+              ><input id="boxes" type="checkbox" checked disabled /><span></span
+              >Рамки</label
+            >
+          </div>
+          <div class="stage" id="stage">
+            <div id="placeholder">
+              <img
+                src="/demo.jpg"
+                alt="Пример сцены с яблоками и бананом"
+              /><button id="demo" class="demo-action">
+                ▷ &nbsp; Разобрать пример
+              </button>
+            </div>
+            <canvas
+              id="canvas"
+              hidden
+              role="img"
+              aria-label="Фотография с результатом распознавания"
+            ></canvas>
+          </div>
+          <div class="file-meta">
+            <b id="filename">Демонстрационная сцена</b
+            ><span id="meta">JPEG · 1200 × 800</span>
+          </div>
+        </section>
+        <section class="panel result">
+          <div class="panel-head">
+            <h2>Результат подсчёта</h2>
+            <span class="tiny">4 класса</span>
+          </div>
+          <div class="total">
+            <span>Всего плодов</span><strong id="total">—</strong>
+          </div>
+          <div id="stats"></div>
+          <div class="actions">
+            <button id="save" class="button primary" disabled>
+              Сохранить сцену</button
+            ><a id="export" hidden class="button secondary" download
+              >Скачать JSON</a
+            >
+          </div>
+        </section>
+      </div>
+      <div id="status" role="status">
+        Откройте JPEG или PNG до 20 МБ и 25 Мп либо разберите пример.
+      </div>
+      <details class="panel detections" id="object-panel" hidden>
+        <summary>Обнаруженные объекты <span id="object-count"></span></summary>
+        <div id="details"></div>
+      </details>
+      <section class="archive" id="archive">
+        <div class="archive-head">
+          <h2>История сцен</h2>
+          <a href="/api/export" class="text-link" download
+            >↓ &nbsp; Выгрузить историю <small>JSON</small></a
+          >
+        </div>
+        <div id="history" class="history"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="shell">
+        <span>Фруктоскоп</span><span>JPEG / PNG &nbsp; · &nbsp; SQLite</span>
+      </div>
+    </footer>
+  </body>
+</html>

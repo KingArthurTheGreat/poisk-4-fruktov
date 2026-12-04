@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+.DS_Store
+.playwright-mcp/
+.deck-build/
+work/
+storage/
+runs/
+data/prepared*/
+data/official/
+reports/check-latest/
