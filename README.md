@@ -96,6 +96,6 @@ PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.train_five_mps --data 
 
 ## Участники и источники
 
-Участник проекта проверял рамки и доли и выбирал рабочую модель по результатам экспериментов. При разработке приложения, подготовке данных и проверках использовался Codex. Иллюстрация интерфейса подготовлена с ImageGen. Детектор основан на Ultralytics YOLO, оценка долей использует SigLIP с локальным ONNX-инференсом. Дополнительные сведения приведены в [описании исходных весов](models/SOURCE.md), [описании SigLIP](models/PORTIONS.md) и [источниках демонстрационных фото](data/demo/SOURCES.md).
+Я проверил и подтвердил разметку 92 кадров последней партии архива, задал правило подсчёта маленького ломтика как 0,1 плода и выбрал версию детектора для приложения после сравнения двух моделей на общей выборке. При разработке приложения, подготовке данных и проверках использовался Codex. Иллюстрация интерфейса подготовлена с ImageGen. Детектор основан на Ultralytics YOLO, оценка долей использует SigLIP с локальным ONNX-инференсом. Дополнительные сведения приведены в [описании исходных весов](models/SOURCE.md), [описании SigLIP](models/PORTIONS.md) и [источниках демонстрационных фото](data/demo/SOURCES.md).
 
 Источники данных: [LVIS](https://www.lvisdataset.org/), [Fruit Images for Object Detection](https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection), [Fruits-360](https://github.com/fruits-360/fruits-360-100x100). Справочные КБЖУ относятся к сырым фруктам и основаны на [USDA FoodData Central](https://fdc.nal.usda.gov/).
