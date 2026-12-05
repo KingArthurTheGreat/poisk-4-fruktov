@@ -12,7 +12,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-from app.core import ROOT, Detector, counts, decode, load_config, sha
+from app.core import ROOT, Detector, counts, decode, load_config, scene_classes, sha
 from app.photo_files import marked_image
 
 FIELDS = [
@@ -36,6 +36,7 @@ def atomic_text(path, text):
         "w", dir=path.parent, encoding="utf-8", newline="", delete=False
     ) as handle:
         handle.write(text)
+    # Публикуем файл после полной записи, чтобы читателю не достался оборванный CSV или JSON.
     os.replace(handle.name, path)
 
 
@@ -85,6 +86,7 @@ def batch(folder, output, config, expect=None):
     destination = Path(
         os.environ.get("FRUIT_BATCH_PHOTOS", ROOT / "photo-examples/batch")
     )
+    # Папка с фотографиями привязана к файлу выгрузки и настройкам конкретного прогона.
     group = hashlib.sha256((str(out) + sha(config)).encode()).hexdigest()[:12]
     pairs = destination / group
     pairs.mkdir(parents=True, exist_ok=True)
@@ -108,7 +110,7 @@ def batch(folder, output, config, expect=None):
             row.update(width=image.width, height=image.height)
             try:
                 row["detections"] = detector.predict(image)
-                row["counts"] = counts(row["detections"])
+                row["counts"] = counts(row["detections"], scene_classes(detector.config))
                 relative = path.relative_to(folder)
                 raw_path = pairs / "raw" / relative
                 marked_path = (

@@ -1,0 +1,821 @@
+{
+  "created_at": "2026-12-05T16:58:24.662856+00:00",
+  "config": {
+    "weights": "models/fruit5-v6.pt",
+    "sha256": "8d168f6f710cd1d58af617ab6a09b79509b12b5d109530a0ddf2f592d0b8f69b",
+    "confidence": 0.35,
+    "nms_iou": 0.5,
+    "imgsz": 416,
+    "device": "cpu",
+    "status": "Fine-tuned v6",
+    "class_set": "five",
+    "average_mass_g": {
+      "apple": 180,
+      "banana": 120,
+      "pear": 180,
+      "orange": 150,
+      "lemon": 100
+    },
+    "portions": {
+      "model": "SigLIP B/16, zero-shot and reviewed training crops",
+      "vision": "models/portion-vision.onnx",
+      "vision_sha256": "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058",
+      "reference": "models/portion-reference-five-slices.npz",
+      "reference_sha256": "c390b85b3fd2c635b86732ca90ed961ff5c4832112037ac34c45ab4a8e0f1d4c"
+    },
+    "nutrition_per_100g": {
+      "apple": {
+        "kcal": 52,
+        "protein_g": 0.26,
+        "fat_g": 0.17,
+        "carbs_g": 13.81
+      },
+      "banana": {
+        "kcal": 89,
+        "protein_g": 1.09,
+        "fat_g": 0.33,
+        "carbs_g": 22.84
+      },
+      "pear": {
+        "kcal": 57,
+        "protein_g": 0.36,
+        "fat_g": 0.14,
+        "carbs_g": 15.23
+      },
+      "orange": {
+        "kcal": 47,
+        "protein_g": 0.94,
+        "fat_g": 0.12,
+        "carbs_g": 11.75
+      },
+      "lemon": {
+        "kcal": 29,
+        "protein_g": 1.1,
+        "fat_g": 0.3,
+        "carbs_g": 9.32
+      }
+    },
+    "agnostic_nms": true,
+    "frozen_at": "2026-12-05T16:57:41.574584+00:00"
+  },
+  "config_sha256": "f89d7e42dc8572bb1dc70672d280a60edea12df22c48fe7eee30c9a43c97d9ca",
+  "csv_sha256": "3fd7471511f324bab609f6aed533ed9625aad8d3a92319b7f2529e9a1889c08b",
+  "elapsed_seconds": 3.2900542089992086,
+  "hardware": {
+    "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M3",
+    "ram_gib": 16.0
+  },
+  "photos": 5,
+  "errors": 0,
+  "records": [
+    {
+      "photo_id": "cup.png",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "b8f92e0dd26c47e2d54ce96d42272398d7760c5ca4bd16fa00010ca177ef36b4",
+      "detections": [],
+      "counts": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0,
+        "lemon": 0
+      },
+      "width": 600,
+      "height": 800,
+      "photo_files": {
+        "raw": "data/examples/cup.png",
+        "marked": "docs/examples/v6-marked/cup.png.jpg"
+      }
+    },
+    {
+      "photo_id": "edge.png",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "cdc53d795779772f8a90f5e0a406c02256779aa5aa961d28d012bfd57500430e",
+      "detections": [
+        {
+          "class_id": 2,
+          "label": "banana",
+          "confidence": 0.7802656292915344,
+          "bbox": [
+            630.4990844726562,
+            513.8509521484375,
+            1199.7943115234375,
+            697.741943359375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        }
+      ],
+      "counts": {
+        "apple": 0,
+        "banana": 1.0,
+        "pear": 0,
+        "orange": 0,
+        "lemon": 0
+      },
+      "width": 1200,
+      "height": 800,
+      "photo_files": {
+        "raw": "data/examples/edge.png",
+        "marked": "docs/examples/v6-marked/edge.png.jpg"
+      }
+    },
+    {
+      "photo_id": "orange.png",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "2218c4873aaf467d63099ca3dc82e40704868768e7ae493f759da48a7e63fce7",
+      "detections": [
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9655799269676208,
+          "bbox": [
+            547.5586547851562,
+            770.0582275390625,
+            826.864990234375,
+            1045.2413330078125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9588508009910583,
+          "bbox": [
+            524.1668701171875,
+            95.76627349853516,
+            689.2944946289062,
+            289.7357482910156
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9582037329673767,
+          "bbox": [
+            809.8721923828125,
+            751.2664184570312,
+            996.7750244140625,
+            1069.318359375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.957992434501648,
+          "bbox": [
+            308.63671875,
+            883.0386352539062,
+            601.2892456054688,
+            1194.274658203125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9576299786567688,
+          "bbox": [
+            347.6947021484375,
+            443.4883117675781,
+            542.0291137695312,
+            639.6331787109375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.953788697719574,
+          "bbox": [
+            101.93173217773438,
+            312.9452209472656,
+            289.0423889160156,
+            498.93115234375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9535796642303467,
+          "bbox": [
+            538.4956665039062,
+            440.4737548828125,
+            723.3170776367188,
+            631.0007934570312
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.953062891960144,
+          "bbox": [
+            0,
+            872.3954467773438,
+            321.4158935546875,
+            1183.4722900390625
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9525078535079956,
+          "bbox": [
+            176.87667846679688,
+            624.7993774414062,
+            469.9958190917969,
+            927.1443481445312
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9505777359008789,
+          "bbox": [
+            716.8042602539062,
+            452.4743957519531,
+            928.1838989257812,
+            650.0154418945312
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9497300982475281,
+          "bbox": [
+            0,
+            665.6817626953125,
+            159.61363220214844,
+            947.0247192382812
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9419084191322327,
+          "bbox": [
+            391.7001647949219,
+            185.0597686767578,
+            567.9192504882812,
+            369.4971618652344
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9405843615531921,
+          "bbox": [
+            409.01885986328125,
+            10.854192733764648,
+            576.1693725585938,
+            192.37667846679688
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9400085210800171,
+          "bbox": [
+            656.3950805664062,
+            317.5549621582031,
+            849.990234375,
+            507.9727783203125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9364530444145203,
+          "bbox": [
+            675.5609130859375,
+            168.9105987548828,
+            870.364501953125,
+            339.77716064453125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9341642260551453,
+          "bbox": [
+            159.9834442138672,
+            446.99267578125,
+            359.0376281738281,
+            638.8701171875
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9341291785240173,
+          "bbox": [
+            135.68101501464844,
+            180.58935546875,
+            315.9455261230469,
+            372.2080078125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9300739169120789,
+          "bbox": [
+            281.21112060546875,
+            295.2334289550781,
+            468.8117980957031,
+            489.50238037109375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9266360998153687,
+          "bbox": [
+            460.17333984375,
+            585.150146484375,
+            661.9467163085938,
+            785.6974487304688
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9226930737495422,
+          "bbox": [
+            147.947265625,
+            61.32844924926758,
+            311.8879699707031,
+            220.2294158935547
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9152826070785522,
+          "bbox": [
+            672.2548217773438,
+            37.27849197387695,
+            839.7238159179688,
+            209.57481384277344
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9145914316177368,
+          "bbox": [
+            49.525726318359375,
+            580.99462890625,
+            252.248779296875,
+            755.8064575195312
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9081103205680847,
+          "bbox": [
+            465.4634704589844,
+            297.50360107421875,
+            641.0046997070312,
+            495.8576354980469
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.9075629711151123,
+          "bbox": [
+            722.3904418945312,
+            637.5358276367188,
+            958.499267578125,
+            842.7456665039062
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.895056962966919,
+          "bbox": [
+            413.714111328125,
+            721.1034545898438,
+            572.24462890625,
+            916.5928955078125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.894934356212616,
+          "bbox": [
+            294.0556945800781,
+            103.55006408691406,
+            464.2613220214844,
+            277.0920104980469
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.8458576202392578,
+          "bbox": [
+            565.0602416992188,
+            995.72119140625,
+            743.3317260742188,
+            1152.820068359375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.8359525203704834,
+          "bbox": [
+            738.0330810546875,
+            913.6536865234375,
+            963.98681640625,
+            1137.4456787109375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 5,
+          "label": "lemon",
+          "confidence": 0.83573979139328,
+          "bbox": [
+            949.2318115234375,
+            171.72132873535156,
+            996.8319091796875,
+            270.5902404785156
+          ],
+          "fraction": 0.1,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.7619543075561523,
+          "bbox": [
+            0,
+            47.71603012084961,
+            46.52476501464844,
+            162.98133850097656
+          ],
+          "fraction": 0.1,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.7392244338989258,
+          "bbox": [
+            285.62603759765625,
+            591.70556640625,
+            464.26104736328125,
+            708.7964477539062
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 4,
+          "label": "orange",
+          "confidence": 0.735001802444458,
+          "bbox": [
+            559.1939086914062,
+            727.4979248046875,
+            779.975341796875,
+            818.9964599609375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        }
+      ],
+      "counts": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 0,
+        "orange": 30.1,
+        "lemon": 0.1
+      },
+      "width": 998,
+      "height": 1200,
+      "photo_files": {
+        "raw": "data/examples/orange.png",
+        "marked": "docs/examples/v6-marked/orange.png.jpg"
+      }
+    },
+    {
+      "photo_id": "pear.png",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "34e75612fec9b03f4ff86c507ab79f1a89a78ff6f071dde3be44c75f2030b4f5",
+      "detections": [
+        {
+          "class_id": 5,
+          "label": "lemon",
+          "confidence": 0.8361206650733948,
+          "bbox": [
+            481.4023132324219,
+            633.69873046875,
+            536.6568603515625,
+            683.2797241210938
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 5,
+          "label": "lemon",
+          "confidence": 0.800530731678009,
+          "bbox": [
+            129.98382568359375,
+            765.5907592773438,
+            185.62362670898438,
+            824.10595703125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 3,
+          "label": "pear",
+          "confidence": 0.7481010556221008,
+          "bbox": [
+            945.2216796875,
+            292.1619567871094,
+            1011.491455078125,
+            358.4656677246094
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 5,
+          "label": "lemon",
+          "confidence": 0.7095107436180115,
+          "bbox": [
+            632.3396606445312,
+            437.4744567871094,
+            691.8265991210938,
+            514.1831665039062
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 5,
+          "label": "lemon",
+          "confidence": 0.6491243243217468,
+          "bbox": [
+            842.0587158203125,
+            301.5725402832031,
+            901.6627197265625,
+            359.5020751953125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 3,
+          "label": "pear",
+          "confidence": 0.6268499493598938,
+          "bbox": [
+            611.1436767578125,
+            233.38768005371094,
+            694.37646484375,
+            326.43426513671875
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 1,
+          "label": "apple",
+          "confidence": 0.6172277331352234,
+          "bbox": [
+            698.8834838867188,
+            277.2768859863281,
+            755.2179565429688,
+            346.6934814453125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 5,
+          "label": "lemon",
+          "confidence": 0.5532920360565186,
+          "bbox": [
+            374.2527770996094,
+            583.487548828125,
+            418.0477600097656,
+            632.1646118164062
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 5,
+          "label": "lemon",
+          "confidence": 0.5059009790420532,
+          "bbox": [
+            104.55477142333984,
+            535.83349609375,
+            156.51095581054688,
+            579.7825317382812
+          ],
+          "fraction": 0.1,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        },
+        {
+          "class_id": 5,
+          "label": "lemon",
+          "confidence": 0.3872821033000946,
+          "bbox": [
+            37.81089401245117,
+            86.18232727050781,
+            102.75923156738281,
+            117.43060302734375
+          ],
+          "fraction": 0.1,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        }
+      ],
+      "counts": {
+        "apple": 1.0,
+        "banana": 0,
+        "pear": 2.0,
+        "orange": 0,
+        "lemon": 5.199999999999999
+      },
+      "width": 1200,
+      "height": 900,
+      "photo_files": {
+        "raw": "data/examples/pear.png",
+        "marked": "docs/examples/v6-marked/pear.png.jpg"
+      }
+    },
+    {
+      "photo_id": "table.jpg",
+      "status": "ok",
+      "error": "",
+      "input_sha256": "f311bf025da8e0d7a68b25b3dcf0445cb284a4918416a71bc23d583e8ea69b96",
+      "detections": [
+        {
+          "class_id": 1,
+          "label": "apple",
+          "confidence": 0.9210144877433777,
+          "bbox": [
+            31.628080368041992,
+            412.5671691894531,
+            274.1650390625,
+            661.2169189453125
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 1,
+          "label": "apple",
+          "confidence": 0.9121864438056946,
+          "bbox": [
+            209.95498657226562,
+            241.1334228515625,
+            416.7157287597656,
+            453.5668029785156
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": false
+        },
+        {
+          "class_id": 2,
+          "label": "banana",
+          "confidence": 0.8647741675376892,
+          "bbox": [
+            424.305908203125,
+            490.14483642578125,
+            891.9910888671875,
+            698.1790771484375
+          ],
+          "fraction": 1.0,
+          "fraction_source": "visual_estimate",
+          "review_fraction": true
+        }
+      ],
+      "counts": {
+        "apple": 2.0,
+        "banana": 1.0,
+        "pear": 0,
+        "orange": 0,
+        "lemon": 0
+      },
+      "width": 1200,
+      "height": 800,
+      "photo_files": {
+        "raw": "data/examples/table.jpg",
+        "marked": "docs/examples/v6-marked/table.jpg.jpg"
+      }
+    }
+  ]
+}

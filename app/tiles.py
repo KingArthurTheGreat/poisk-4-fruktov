@@ -36,6 +36,7 @@ def refine(image, base, active, hint, predict):
             for d in detections:
                 x1, y1, x2, y2 = d["bbox"]
                 cx, cy = left + (x1 + x2) / 2, top + (y1 + y2) / 2
+                # Окна перекрываются. Плод оставляем за ячейкой, в которую попал центр его рамки.
                 if int(cx * grid / width) != ix or int(cy * grid / height) != iy:
                     continue
                 if (

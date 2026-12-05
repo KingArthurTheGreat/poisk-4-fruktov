@@ -1,5 +1,6 @@
 """Write paired original and marked photographs for local attachment."""
 
+import colorsys
 import hashlib
 import io
 import json
@@ -13,8 +14,18 @@ COLORS = {
     "apple": "#a03334",
     "banana": "#725d0d",
     "pear": "#416c40",
+    "lemon": "#897008",
+    "mandarin": "#c05219",
+    "persimmon": "#914125",
     "orange": "#a74815",
 }
+from app.classes import PRODUCE_CLASSES
+
+for cid, name in PRODUCE_CLASSES.items():
+    if name not in COLORS:
+        rgb = colorsys.hsv_to_rgb((cid * 0.382) % 1, 0.65, 0.65)
+        COLORS[name] = "#" + "".join(f"{round(c * 255):02x}" for c in rgb)
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -50,6 +61,7 @@ def marked_image(image, detections):
     return canvas
 
 
+# При ручной правке raw приходит как None: исходник уже записан, обновить нужно разметку.
 def archive_scene(scene, raw, oriented):
     base = Path(os.environ.get("FRUIT_PHOTOS", ROOT / "photo-examples/scenes"))
     dest = base / scene["id"]

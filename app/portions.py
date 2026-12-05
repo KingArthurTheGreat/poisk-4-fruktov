@@ -37,6 +37,7 @@ class PortionEstimator:
         self.vision = session(vision)
         with np.load(reference) as weights:
             self.text = weights["text"]
+            self.small_slices = weights.get("small_slices")
             self.background = weights.get("background")
             self.visual = weights["visual"]
             self.labels = weights["labels"]
@@ -76,6 +77,11 @@ class PortionEstimator:
                 ):
                     rejected.add(id(item))
                     continue
+                if self.small_slices is not None:
+                    margin = float(self.small_slices[cid] @ vector - max(scores))
+                    if margin > 0.008:
+                        item.update(fraction=0.1, fraction_source="visual_estimate", review_fraction=margin < 0.025)
+                        continue
                 order = np.argsort(scores)
                 best = int(order[-1]) + 1
                 uncertain = scores[order[-1]] - scores[order[-2]] < 0.025
@@ -97,6 +103,7 @@ class PortionEstimator:
                     # For a genuinely ambiguous cut prefer the supported half/whole descriptions.
                     comparison = [0, 1, 3]
                     best = comparison[int(np.argmax(scores[comparison]))] + 1
+                # Соседний плод или край кадра может скрыть часть целого фрукта. Учитываем это, когда оценки долей близки.
                 if best != 4 and uncertain and whole_plausible:
                     l, t, r, b = item["bbox"]
                     near_vertical_edge = l <= 2 or r >= image.width - 2

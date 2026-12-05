@@ -12,19 +12,20 @@ from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.core import CLASSES, ROOT, Detector, Store, analyze, counts
+from app.classes import PRODUCE_CLASSES, RUSSIAN
+from app.core import ROOT, Detector, Store, analyze, counts, scene_classes, update_mass
 from app.photo_files import archive_scene
 
 
 class Mark(BaseModel):
     model_config = ConfigDict(allow_inf_nan=False)
     index: int | None = Field(default=None, ge=0)
-    class_id: Literal[1, 2, 3, 4]
-    fraction: Literal[0.25, 0.5, 0.75, 1]
+    class_id: int = Field(ge=1, le=len(PRODUCE_CLASSES))
+    fraction: Literal[0.1, 0.25, 0.5, 0.75, 1]
     bbox: tuple[float, float, float, float]
 
 
-app = FastAPI(title="Поиск 4 фруктов")
+app = FastAPI(title="Поиск фруктов")
 app.mount("/static", StaticFiles(directory=ROOT / "app/static"), name="static")
 store = Store()
 drafts = OrderedDict()
@@ -41,6 +42,14 @@ def detector():
         return model
 
 
+@app.get("/api/class-catalog.js", include_in_schema=False)
+def class_catalog():
+    catalog = {name: {"id": cid, "singular": RUSSIAN[cid - 1]}
+               for cid, name in PRODUCE_CLASSES.items()}
+    return Response("const classCatalog = " + json.dumps(catalog, ensure_ascii=False) + ";",
+                    media_type="application/javascript")
+
+
 @app.get("/", response_class=HTMLResponse)
 def index():
     return (ROOT / "app/index.html").read_text(encoding="utf-8")
@@ -55,11 +64,14 @@ SAMPLES = {
     "table.jpg": "data/examples/table.jpg",
     "pear.jpg": "data/demo/pear.jpg",
     "orange.jpg": "data/demo/orange.jpg",
+    "lemon.jpg": "data/demo/lemon.jpg",
+    "mandarin.jpg": "data/demo/mandarin.jpg",
+    "persimmon.jpg": "data/demo/persimmon.jpg",
     "mixed.jpg": "data/demo/mixed.jpg",
-    **{
-        name: f"data/training-supplement/images/{name}"
-        for name in ("images.jpeg", "images-2.jpeg", "images-3.jpeg")
-    },
+    'images.jpeg': 'data/training-supplement/images/images.jpeg',
+    'images-2.jpeg': 'data/training-supplement/images/images-2.jpeg',
+    'images-3.jpeg': 'data/training-supplement/images/images-3.jpeg',
+
 }
 
 
@@ -82,6 +94,7 @@ def process(file: UploadFile):
         raise HTTPException(422, str(exc)) from exc
     archive_scene(scene, raw, image)
     with draft_lock:
+        # Держим сцену в памяти до решения пользователя. Сначала вытесняем самые старые черновики.
         drafts[scene["id"]] = (scene, image)
         while (
             len(drafts) > 32
@@ -103,6 +116,7 @@ def lookup(scene_id):
 @app.post("/api/scenes/{id}/save")
 def save(id: str, marks: list[Mark] | None = None):
     with draft_lock:
+        # При повторном нажатии «Сохранить» тот же UUID уже может находиться в истории.
         if id not in drafts:
             return lookup(id)[0]
         scene, image = drafts[id]
@@ -110,15 +124,19 @@ def save(id: str, marks: list[Mark] | None = None):
             if len(marks) > 600:
                 raise HTTPException(422, "Максимум 600 рамок")
             items, seen = [], set()
+            supported = scene_classes(scene["config"])
             for mark in marks:
+                if mark.class_id not in supported:
+                    raise HTTPException(422, "Этот класс отсутствует в конфигурации сцены")
                 l, t, r, b = mark.bbox
                 if not (0 <= l < r <= scene["width"] and 0 <= t < b <= scene["height"]):
                     raise HTTPException(422, "Рамка выходит за границы кадра")
+                # У нарисованной вручную рамки нет исходного индекса и оценки уверенности YOLO.
                 if mark.index is None:
                     items.append(
                         {
                             "class_id": mark.class_id,
-                            "label": CLASSES[mark.class_id],
+                            "label": supported[mark.class_id],
                             "confidence": None,
                             "bbox": list(mark.bbox),
                             "fraction": mark.fraction,
@@ -143,7 +161,8 @@ def save(id: str, marks: list[Mark] | None = None):
                         review_fraction=False,
                     )
                 items.append(item)
-            scene = dict(scene, detections=items, counts=counts(items))
+            scene = dict(scene, detections=items, counts=counts(items, supported))
+            update_mass(scene)
             archive_scene(scene, None, image)
         store.save(scene, image)
         del drafts[id]

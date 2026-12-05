@@ -6,10 +6,11 @@ import math
 import tempfile
 from pathlib import Path
 
-from app.core import CLASSES, decode, sha
+from app.classes import PRODUCE_CLASSES
+from app.core import APP_CLASSES, CLASSES, decode, sha
 
 
-def read_labels(path):
+def read_labels(path, num_classes=4):
     boxes = []
     for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
@@ -18,7 +19,7 @@ def read_labels(path):
             class_token, *coords = line.split()
             class_id = int(class_token)
             x, y, w, h = map(float, coords)
-            if class_id not in range(4) or not all(
+            if class_id not in range(num_classes) or not all(
                 math.isfinite(v) for v in (x, y, w, h)
             ):
                 raise ValueError
@@ -36,21 +37,22 @@ def read_labels(path):
     return boxes
 
 
-def empty_stats():
+def empty_stats(classes=CLASSES):
     return {
         "photos": 0,
         "positive": 0,
         "negative": 0,
-        "objects": dict.fromkeys(CLASSES.values(), 0),
+        "objects": dict.fromkeys(classes.values(), 0),
     }
 
 
-def inspect_manifest(manifest):
+def inspect_manifest(manifest, seven=False, produce=False):
+    classes = PRODUCE_CLASSES if produce else APP_CLASSES if seven else CLASSES
     path = Path(manifest).resolve()
     entries = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(entries, list):
         raise TypeError("Манифест должен содержать JSON-массив")
-    stats = {split: empty_stats() for split in ("train", "val", "total")}
+    stats = {split: empty_stats(classes) for split in ("train", "val", "total")}
     errors, prepared = [], []
     groups, pixels_seen = {}, set()
     for index, row in enumerate(entries, 1):
@@ -64,6 +66,7 @@ def inspect_manifest(manifest):
                 raise ValueError("Нужны source own/external и логическое поле eligible")
             if source == "external" and eligible:
                 raise ValueError("Внешний кадр помечен как зачётный")
+            # Снимки одной сцены могут отличаться ракурсом. Вся группа должна остаться по одну сторону разбиения.
             if groups.setdefault(group, split) != split:
                 errors.append("Утечка группы " + group)
             image_path, label_path = (
@@ -71,7 +74,7 @@ def inspect_manifest(manifest):
             )
             raw = image_path.read_bytes()
             image = decode(raw)
-            labels = read_labels(label_path)
+            labels = read_labels(label_path, len(classes))
             if "fractions" in row:
                 parts = row["fractions"]
                 if (
@@ -85,18 +88,19 @@ def inspect_manifest(manifest):
                     raise ValueError(
                         "Для каждой рамки нужна доля 0.25, 0.5, 0.75 или 1"
                     )
+            # Имя и байты файла могут измениться после пересохранения. Здесь сравниваем декодированные пиксели.
             pixel_key = (image.size, hashlib.sha256(image.tobytes()).digest())
             if pixel_key in pixels_seen:
                 errors.append(f"Дубликат изображения {row['image']}")
             pixels_seen.add(pixel_key)
-            counted = source == "own" and eligible
+            counted = (split == "train" or source == "own") if seven else source == "own" and eligible
             if counted:
                 for bucket in [stats[split], stats["total"]]:
                     bucket["photos"] += 1
                     bucket["positive"] += bool(labels)
                     bucket["negative"] += not labels
                     for class_id, *_ in labels:
-                        bucket["objects"][CLASSES[class_id + 1]] += 1
+                        bucket["objects"][classes[class_id + 1]] += 1
             if split == "train" or counted:
                 prepared.append(
                     (
@@ -115,6 +119,13 @@ def inspect_manifest(manifest):
         ("total", 200, 40, 60),
     ]:
         s = stats[split]
+        if seven or produce:
+            # Для собственного расширения проверяем покрытие классов в обеих частях.
+            if split != "total":
+                missing = [label for label, count in s["objects"].items() if not count]
+                if missing:
+                    errors.append(f"{split}: отсутствуют размеченные классы " + ", ".join(missing))
+            continue
         short = [
             f"{key} {s[key]}/{minimum}"
             for key, minimum in [("photos", photos), ("negative", negatives)]
@@ -141,6 +152,7 @@ def inspect_manifest(manifest):
         "splits": stats,
         "errors": errors,
         "passed": not errors,
+        "names": list(classes.values()),
         "manifest_sha256": sha(path),
         "dataset_sha256": digest,
     }, prepared
@@ -164,7 +176,7 @@ def prepare(rows, report, destination):
     marker = target / "provenance.json"
     if marker.is_file():
         saved = json.loads(marker.read_text())
-        if saved["dataset_sha256"] == report["dataset_sha256"] and saved[
+        if saved.get("names", list(CLASSES.values())) == report["names"] and saved["dataset_sha256"] == report["dataset_sha256"] and saved[
             "files"
         ] == inventory(target):
             return target / "data.yaml"
@@ -195,15 +207,16 @@ def prepare(rows, report, destination):
             "path": str(target),
             "train": "images/train",
             "val": "images/val",
-            "names": list(CLASSES.values()),
+            "names": report["names"],
         }
         (stage / "data.yaml").write_text(json.dumps(spec, indent=2))
         (stage / "provenance.json").write_text(
             json.dumps(
-                {"dataset_sha256": report["dataset_sha256"], "files": inventory(stage)},
+                {"dataset_sha256": report["dataset_sha256"], "names": report["names"], "files": inventory(stage)},
                 indent=2,
             )
         )
+        # Готовый каталог появляется только после записи всех пар и сведений об их происхождении.
         stage.replace(target)
     return target / "data.yaml"
 

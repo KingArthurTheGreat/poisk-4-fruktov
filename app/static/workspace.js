@@ -26,7 +26,18 @@ const classes = {
     color: "#da853a",
     stroke: "#a34614",
   },
+  lemon: {name: "Лимоны", singular: "Лимон", color: "#bfa51e", stroke: "#897008"},
+  mandarin: {name: "Мандарины", singular: "Мандарин", color: "#dc7432", stroke: "#c05219"},
+  persimmon: {name: "Хурма", singular: "Хурма", color: "#b65e44", stroke: "#914125"},
 };
+// Словарь приходит от сервера: те же ID используются в API и при обучении.
+for (const [label, info] of Object.entries(classCatalog)) {
+  if (!classes[label]) {
+    const hue = info.id * 137.5 % 360;
+    classes[label] = {name: info.singular, singular: info.singular,
+      color: `hsl(${hue} 45% 45%)`, stroke: `hsl(${hue} 55% 30%)`};
+  }
+}
 const dateFormat = new Intl.DateTimeFormat("ru-RU", {
   dateStyle: "short",
   timeStyle: "short",
@@ -39,7 +50,7 @@ let savedScene = false;
 let edited = false;
 let adding = false;
 let drag = null;
-const fractions = new Map([[1, "1"], [0.75, "¾"], [0.5, "½"], [0.25, "¼"]]);
+const fractions = new Map([[1, "1"], [0.75, "¾"], [0.5, "½"], [0.25, "¼"], [0.1, "0,1"]]);
 const amount = new Intl.NumberFormat("ru-RU", {maximumFractionDigits: 2});
 const total = (scene) => Object.values(scene.counts).reduce((a,b) => a+b, 0);
 const certainty = (d) => d.confidence == null ? "вручную" : (d.confidence * 100).toFixed(1) + "%";
@@ -65,9 +76,28 @@ function status(message, error = false) {
   byId("status").toggleAttribute("data-error", error);
 }
 
+function showMass(scene) {
+  const averages = scene.config?.average_mass_g;
+  byId("mass-row").style.display = averages ? "" : "none";
+  byId("mass-row").hidden = !averages;
+  const reference = scene.config?.nutrition_per_100g;
+  byId("nutrition").hidden = !(averages && reference);
+  if (averages && reference) {
+    const nutrient = key => Object.entries(scene.counts).reduce(
+      (sum, [label, count]) => sum + count * averages[label] * reference[label][key] / 100, 0
+    );
+    byId("energy").textContent = amount.format(nutrient("kcal")) + " ккал";
+    byId("macros").textContent = [["Белки", "protein_g"], ["Жиры", "fat_g"], ["Углеводы", "carbs_g"]]
+      .map(([name, key]) => name + " " + amount.format(nutrient(key)) + " г").join(" · ");
+  }
+  if (!averages) return;
+  const grams = Object.entries(scene.counts).reduce((sum, [label, count]) => sum + count * averages[label], 0);
+  byId("mass").textContent = amount.format(grams) + " г";
+  byId("mass-row").title = Object.entries(averages).map(([label, grams]) => classCatalog[label].singular + " · " + grams + " г").join(", ");
+}
 function showCounts(counts) {
   byId("stats").replaceChildren(
-    ...Object.entries(classes).map(([label, fruit]) => {
+    ...Object.entries(classes).filter(([label]) => counts ? label in counts : classCatalog[label].id <= 5).map(([label, fruit]) => {
       const row = element("div", undefined, "stat");
       const swatch = element("span", undefined, "swatch");
       swatch.setAttribute("aria-hidden", "true");
@@ -153,6 +183,16 @@ async function display(scene, saved) {
   await image.decode();
   photo = image;
   current = structuredClone(scene);
+  byId("mark-class").replaceChildren(...Object.keys(scene.counts).map(label => {
+    const option = element("option", classes[label].singular);
+    option.value = label;
+    return option;
+  }));
+  for (const option of byId("mark-class").options) {
+    option.disabled = !(option.value in scene.counts);
+  }
+  if (!(byId("mark-class").value in scene.counts)) byId("mark-class").value = "apple";
+  // Индекс связывает рамку с ответом сервера даже после удаления соседней строки.
   if (!saved) current.detections.forEach((d,i) => {d.index = i;});
   savedScene = saved;
   edited = false;
@@ -165,6 +205,7 @@ async function display(scene, saved) {
   byId("boxes").disabled = !scene.detections.length;
   byId("boxes").checked = true;
   draw();
+  showMass(scene);
   showCounts(scene.counts);
   showDetails(current.detections);
   byId("total").textContent = amount.format(total(scene));
@@ -306,13 +347,15 @@ function setAdding(enabled) {
   byId("canvas").classList.toggle("drawing", enabled);
   byId("add-mark").textContent = enabled ? "Отмена" : "Добавить рамку";
 }
+// После правки сразу обновляем рисунок и суммы. Сервер запишет их по кнопке сохранения.
 function updateDraft() {
   edited = true;
-  current.counts = Object.fromEntries(Object.keys(classes).map(key => [key,0]));
+  current.counts = Object.fromEntries(Object.keys(current.counts).map(key => [key,0]));
   for (const d of current.detections) current.counts[d.label] += d.fraction ?? 1;
   byId("total").textContent = amount.format(total(current));
   byId("boxes").disabled = !current.detections.length;
   byId("boxes").checked = true;
+  showMass(current);
   showCounts(current.counts); showDetails(current.detections); draw();
   status("Подсчёт обновлён. Сохраните сцену для выгрузки.");
 }
@@ -325,6 +368,7 @@ byId("add-mark").onclick = () => {
   } else draw();
 };
 const canvas = byId("canvas");
+// Размер холста на экране зависит от ширины страницы. Сервер ждёт координаты в пикселях фотографии.
 function point(event) {
   const box = canvas.getBoundingClientRect();
   return [Math.max(0, Math.min(canvas.width, (event.clientX-box.left)*canvas.width/box.width)),
@@ -345,7 +389,7 @@ canvas.onpointerup = (e) => {
   const [x,y] = point(e), [sx,sy] = drag; drag = null;
   if (Math.abs(x-sx)<2 || Math.abs(y-sy)<2) { draw(); return; }
   const label = byId("mark-class").value;
-  current.detections.push({label, class_id:Object.keys(classes).indexOf(label)+1, confidence:null,
+  current.detections.push({label, class_id:classCatalog[label].id, confidence:null,
     fraction:Number(byId("mark-part").value), bbox:[Math.min(sx,x),Math.min(sy,y),Math.max(sx,x),Math.max(sy,y)].map(Math.round)});
   setAdding(false); updateDraft();
 };

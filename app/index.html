@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f3e8" />
-    <title>Поиск 4 фруктов</title>
+    <title>Поиск фруктов</title>
     <link rel="icon" href="/static/mark.svg" type="image/svg+xml" />
     <link
       rel="preload"
@@ -14,6 +14,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/static/style.css" />
+    <script src="/api/class-catalog.js"></script>
     <script defer src="/static/workspace.js"></script>
   </head>
   <body>
@@ -41,7 +42,7 @@
       <div class="page bar">
         <a class="brand" href="#analysis"
           ><img src="/static/mark.svg" alt="" width="36" height="36" /><span
-            >Поиск 4 фруктов</span
+            >Поиск фруктов</span
           ></a
         >
         <nav aria-label="Разделы">
@@ -54,8 +55,8 @@
     <main class="page">
       <section class="intro" id="analysis" aria-labelledby="page-title">
         <div class="intro-copy">
-          <h1 id="page-title">Поиск 4 <em>фруктов</em></h1>
-          <p>Найдите яблоки, бананы, груши и апельсины на фотографии.</p>
+          <h1 id="page-title">Поиск <em>фруктов</em></h1>
+          <p>Найдите яблоки, бананы, груши, апельсины и лимоны на фотографии.</p>
           <div class="choose">
             <label class="button upload"
               ><svg aria-hidden="true"><use href="#i-upload" /></svg>Открыть
@@ -76,6 +77,7 @@
         />
       </section>
       <div class="spread">
+        <!-- Здесь JS показывает снимок и рисует рамки. Размер холста задаётся после загрузки фотографии. -->
         <section class="specimen" aria-labelledby="photo-title">
           <div class="section-head">
             <h2 id="photo-title">Фотография</h2>
@@ -104,9 +106,12 @@
           <div class="sample-picker">
             <label for="sample">Примеры</label>
             <select id="sample">
-              <option value="mixed.jpg">Все четыре фрукта</option>
+              <option value="mixed.jpg">Четыре фрукта на столе</option>
               <option value="table.jpg">Яблоки и банан на столе</option>
               <option value="pear.jpg">Груши разных сортов</option>
+              <option value="lemon.jpg">Лимон</option>
+              <option value="mandarin.jpg">Мандарин</option>
+              <option value="persimmon.jpg">Хурма</option>
               <option value="orange.jpg">Целый и разрезанный апельсин</option>
               <option value="images.jpeg">Бананы крупным планом, чёрно-белое фото</option>
               <option value="images-2.jpeg">Связка бананов в тени</option>
@@ -120,7 +125,7 @@
           </div>
           <div class="file-meta">
             <svg aria-hidden="true"><use href="#i-picture" /></svg
-            ><b id="filename">Все четыре фрукта</b
+            ><b id="filename">Четыре фрукта на столе</b
             ><span id="meta">JPEG · 1400 × 800</span>
           </div>
           <div id="status" role="status">
@@ -134,8 +139,8 @@
             <div id="edit-marks" hidden>
               <p>Одна рамка на каждый различимый плод. Для перекрытого целого выберите 1, для отрезанного куска — его долю.</p>
               <div class="mark-tools">
-                <label>Плод <select id="mark-class"><option value="apple">Яблоко</option><option value="banana">Банан</option><option value="pear">Груша</option><option value="orange">Апельсин</option></select></label>
-                <label>Доля <select id="mark-part"><option value="1">1</option><option value="0.75">¾</option><option value="0.5">½</option><option value="0.25">¼</option></select></label>
+                <label>Плод <select id="mark-class"><option value="apple">Яблоко</option><option value="banana">Банан</option><option value="pear">Груша</option><option value="orange">Апельсин</option><option value="lemon">Лимон</option><option value="mandarin">Мандарин</option><option value="persimmon">Хурма</option></select></label>
+                <label>Доля <select id="mark-part"><option value="1">1</option><option value="0.75">¾</option><option value="0.5">½</option><option value="0.25">¼</option><option value="0.1">Маленький ломтик (0,1)</option></select></label>
                 <button type="button" class="button secondary" id="add-mark">Добавить рамку</button>
               </div>
             </div>
@@ -148,6 +153,8 @@
           <div class="total">
             <span>Всего в кадре</span><strong id="total">—</strong>
           </div>
+          <div class="total" id="mass-row" hidden><span>Ориентировочная масса</span><strong id="mass"></strong></div>
+          <div id="nutrition" hidden><div class="total"><span>Оценка калорийности</span><strong id="energy"></strong></div><p id="macros"></p></div>
           <div id="stats"></div>
           <div class="actions">
             <button type="button" id="save" class="button save" disabled>

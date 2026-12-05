@@ -1,0 +1,58 @@
+{
+  "weights": "models/fruit5-v6.pt",
+  "sha256": "8d168f6f710cd1d58af617ab6a09b79509b12b5d109530a0ddf2f592d0b8f69b",
+  "confidence": 0.35,
+  "nms_iou": 0.5,
+  "imgsz": 416,
+  "device": "cpu",
+  "status": "Fine-tuned v6",
+  "class_set": "five",
+  "average_mass_g": {
+    "apple": 180,
+    "banana": 120,
+    "pear": 180,
+    "orange": 150,
+    "lemon": 100
+  },
+  "portions": {
+    "model": "SigLIP B/16, zero-shot and reviewed training crops",
+    "vision": "models/portion-vision.onnx",
+    "vision_sha256": "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058",
+    "reference": "models/portion-reference-five-slices.npz",
+    "reference_sha256": "c390b85b3fd2c635b86732ca90ed961ff5c4832112037ac34c45ab4a8e0f1d4c"
+  },
+  "nutrition_per_100g": {
+    "apple": {
+      "kcal": 52,
+      "protein_g": 0.26,
+      "fat_g": 0.17,
+      "carbs_g": 13.81
+    },
+    "banana": {
+      "kcal": 89,
+      "protein_g": 1.09,
+      "fat_g": 0.33,
+      "carbs_g": 22.84
+    },
+    "pear": {
+      "kcal": 57,
+      "protein_g": 0.36,
+      "fat_g": 0.14,
+      "carbs_g": 15.23
+    },
+    "orange": {
+      "kcal": 47,
+      "protein_g": 0.94,
+      "fat_g": 0.12,
+      "carbs_g": 11.75
+    },
+    "lemon": {
+      "kcal": 29,
+      "protein_g": 1.1,
+      "fat_g": 0.3,
+      "carbs_g": 9.32
+    }
+  },
+  "agnostic_nms": true,
+  "frozen_at": "2026-12-05T16:57:41.574584+00:00"
+}

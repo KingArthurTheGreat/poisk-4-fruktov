@@ -1,32 +1,57 @@
 {
-  "weights": "models/fruit4-kaggle.pt",
+  "weights": "models/fruit5-v6.pt",
+  "sha256": "8d168f6f710cd1d58af617ab6a09b79509b12b5d109530a0ddf2f592d0b8f69b",
   "confidence": 0.35,
   "nms_iou": 0.5,
-  "imgsz": 320,
+  "imgsz": 416,
   "device": "cpu",
-  "status": "YOLO11m trained on Kaggle, diverse fine-tune; calibrated on public validation",
-  "sha256": "36ba4296154d52be25945ca4ab58b9c8da8a71a756ec96a449c804578fb5abcc",
+  "status": "Fine-tuned v6",
+  "class_set": "five",
+  "average_mass_g": {
+    "apple": 180,
+    "banana": 120,
+    "pear": 180,
+    "orange": 150,
+    "lemon": 100
+  },
   "portions": {
     "model": "SigLIP B/16, zero-shot and reviewed training crops",
     "vision": "models/portion-vision.onnx",
     "vision_sha256": "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058",
-    "reference": "models/portion-reference.npz",
-    "reference_sha256": "a39a89f1667f2b6954249b59b4f047aaff009f88a1775e68631965ed8575ce21",
-    "background_margin": 0.032,
-    "scene_background_margin": 0.06
+    "reference": "models/portion-reference-five-slices.npz",
+    "reference_sha256": "c390b85b3fd2c635b86732ca90ed961ff5c4832112037ac34c45ab4a8e0f1d4c"
   },
-  "tiled_classes": [
-    "banana"
-  ],
-  "recovery": {
-    "weights": "models/fruit.pt",
-    "sha256": "499ccee2169731363de26146d9989942c27f3849f64509e0b5190cbd1c679c19",
-    "imgsz": 640,
-    "nms_iou": 0.5,
-    "device": "cpu",
-    "confidence": 0.55,
-    "classes": [
-      "pear"
-    ]
-  }
+  "nutrition_per_100g": {
+    "apple": {
+      "kcal": 52,
+      "protein_g": 0.26,
+      "fat_g": 0.17,
+      "carbs_g": 13.81
+    },
+    "banana": {
+      "kcal": 89,
+      "protein_g": 1.09,
+      "fat_g": 0.33,
+      "carbs_g": 22.84
+    },
+    "pear": {
+      "kcal": 57,
+      "protein_g": 0.36,
+      "fat_g": 0.14,
+      "carbs_g": 15.23
+    },
+    "orange": {
+      "kcal": 47,
+      "protein_g": 0.94,
+      "fat_g": 0.12,
+      "carbs_g": 11.75
+    },
+    "lemon": {
+      "kcal": 29,
+      "protein_g": 1.1,
+      "fat_g": 0.3,
+      "carbs_g": 9.32
+    }
+  },
+  "agnostic_nms": true
 }

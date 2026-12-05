@@ -14,8 +14,12 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from app.classes import BASE_CLASSES, SEVEN_CLASSES, classes_for
+
 ROOT = Path(__file__).resolve().parents[1]
-CLASSES = {1: "apple", 2: "banana", 3: "pear", 4: "orange"}
+CLASSES = BASE_CLASSES
+# Первые четыре ID закреплены конкурсным протоколом и уже записаны в истории.
+APP_CLASSES = SEVEN_CLASSES
 MAX_PIXELS = 25_000_000
 
 os.environ.setdefault("YOLO_OFFLINE", "true")
@@ -23,11 +27,16 @@ os.environ.setdefault("YOLO_AUTOINSTALL", "false")
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "storage" / ".ultralytics"))
 
 
+def scene_classes(config):
+    return classes_for(config)
+
+
 def sha(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+# FRUIT_CONFIG позволяет проверить кандидата, не меняя настройки рабочего приложения.
 def load_config(path=None):
     config_path = Path(
         path or os.environ.get("FRUIT_CONFIG", ROOT / "configs/app.json")
@@ -63,14 +72,19 @@ class Detector:
 
         self.config = config or load_config()
         self.model = YOLO(str(ROOT / self.config["weights"]))
-        target_ids = {name: key for key, name in CLASSES.items()}
+        self.names = scene_classes(self.config) if not self.config.get("extra_fruits") else CLASSES
+        target_ids = {name: key for key, name in self.names.items()}
         self.mapping = {
             i: target_ids[name.lower()]
             for i, name in self.model.names.items()
             if name.lower() in target_ids
         }
-        if set(self.mapping.values()) != set(CLASSES):
-            raise ValueError("В модели нет четырёх целевых классов")
+        if self.config.get("class_map"):
+            self.mapping = {int(i): int(cid) for i, cid in self.config["class_map"].items()}
+            if set(self.mapping) != set(self.model.names) or not set(self.mapping.values()) <= set(self.names):
+                raise ValueError("Неверное соответствие классов весов")
+        if set(self.mapping.values()) != set(self.names):
+            raise ValueError("Классы модели не совпадают с конфигурацией")
         self.portions = None
         if spec := self.config.get("portions"):
             from app.portions import PortionEstimator
@@ -93,6 +107,16 @@ class Detector:
                 )
             self.recovery = Detector(recovery)
             self.recovery_classes = set(recovery["classes"])
+        self.extra = None
+        if spec := self.config.get("extra_fruits"):
+            from app.extra_fruits import ExtraFruitDetector
+
+            if self.portions is None:
+                raise ValueError("Для новых классов нужен визуальный энкодер SigLIP")
+            for key in ("weights", "reference"):
+                if sha(ROOT / spec[key]) != spec[key + "_sha256"]:
+                    raise ValueError(f"Контрольная сумма не совпала: {spec[key]}")
+            self.extra = ExtraFruitDetector(ROOT / spec["weights"], ROOT / spec["reference"], self.portions.vision)
         self.lock = threading.Lock()
 
     def _boxes(self, images, threshold, class_indices, image_size=None):
@@ -101,10 +125,11 @@ class Detector:
             images,
             conf=threshold,
             iou=config["nms_iou"],
+            agnostic_nms=config.get("agnostic_nms", False),
             imgsz=image_size or config["imgsz"],
             device=config["device"],
             classes=class_indices,
-            max_det=300,
+            max_det=config.get("max_det", 300),
             augment=False,
             verbose=False,
         )
@@ -113,6 +138,7 @@ class Detector:
             for result, im in zip(results, images, strict=True)
         ]
 
+    # Здесь индексы из весов YOLO переводятся в общие ID классов приложения.
     def _convert_boxes(self, result, image):
         detections = []
         for box in result.boxes:
@@ -126,7 +152,7 @@ class Detector:
             detections.append(
                 {
                     "class_id": class_id,
-                    "label": CLASSES[class_id],
+                    "label": self.names[class_id],
                     "confidence": float(box.conf.item()),
                     "bbox": bbox,
                 }
@@ -153,6 +179,7 @@ class Detector:
                 background_scene = scene_margin is not None and contrast > scene_margin
                 if background_scene:
                     background_margin = 0.0
+            # Груши на ветке иногда пропускает основной детектор. Подсказка по всей сцене решает, нужен ли второй проход.
             if self.recovery and hint in self.recovery_classes - present:
                 recovered = [
                     d for d in self.recovery.predict(image) if d["label"] == hint
@@ -167,6 +194,7 @@ class Detector:
                         dict(d, detector_source="recovery_yolo") for d in recovered
                     )
                     present.add(hint)
+            # На фрагменте связки отдельный банан занимает больше пикселей, чем на общем плане.
             if names and not background_scene:
                 active = names.intersection(present | {hint})
 
@@ -179,13 +207,17 @@ class Detector:
                 detections = refine(image, detections, active, hint, predict_crops)
         if detections and self.portions:
             self.portions.estimate(image, detections, background_margin)
+        if self.extra:
+            with self.lock:
+                self.extra.extend(image, detections, APP_CLASSES)
         return detections
 
 
-def counts(detections):
-    result = dict.fromkeys(CLASSES.values(), 0)
+# У старых записей нет поля fraction. В них каждая рамка обозначала один целый плод.
+def counts(detections, classes=CLASSES):
+    result = dict.fromkeys(classes.values(), 0)
     for detection in detections:
-        result[CLASSES[detection["class_id"]]] += detection.get("fraction", 1)
+        result[classes[detection["class_id"]]] += detection.get("fraction", 1)
     return result
 
 
@@ -247,8 +279,22 @@ def analyze(raw, name, detector):
         "image_url": f"/api/scenes/{scene_id}/image",
         "image_sha256": hashlib.sha256(png).hexdigest(),
         "detections": detections,
-        "counts": counts(detections),
+        "counts": counts(detections, scene_classes(detector.config)),
         "config": detector.config,
         "elapsed_seconds": round(time.perf_counter() - start, 3),
     }
+    update_mass(scene)
     return scene, png
+
+
+def update_mass(scene):
+    averages = scene["config"].get("average_mass_g")
+    if averages:
+        masses = {label: count * averages[label] for label, count in scene["counts"].items()}
+        scene["estimated_mass_g"] = sum(masses.values())
+        if reference := scene["config"].get("nutrition_per_100g"):
+            scene["estimated_nutrition"] = {
+                nutrient: round(sum(grams * reference[label][nutrient] / 100
+                                    for label, grams in masses.items()), 4)
+                for nutrient in ("kcal", "protein_g", "fat_g", "carbs_g")
+            }

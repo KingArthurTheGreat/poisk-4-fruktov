@@ -1,0 +1,269 @@
+{
+  "revision": "bed1c24ee70de1569272de3882fbde88211c08b5",
+  "images": [
+    [
+      1,
+      "Training/Apple Golden 1/0_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Golden 1/216_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Golden 1/289_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Golden 1/r_105_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Golden 1/r_178_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Golden 1/r_24_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Red 1/0_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Red 1/174_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Red 1/248_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Red 1/r_0_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Red 1/r_174_100.jpg"
+    ],
+    [
+      1,
+      "Training/Apple Red 1/r_248_100.jpg"
+    ],
+    [
+      2,
+      "Training/Banana 1/0_100.jpg"
+    ],
+    [
+      2,
+      "Training/Banana 1/203_100.jpg"
+    ],
+    [
+      2,
+      "Training/Banana 1/284_100.jpg"
+    ],
+    [
+      2,
+      "Training/Banana 1/97_100.jpg"
+    ],
+    [
+      2,
+      "Training/Banana 1/r_175_100.jpg"
+    ],
+    [
+      2,
+      "Training/Banana 1/r_276_100.jpg"
+    ],
+    [
+      6,
+      "Training/Clementine 1/10_100.jpg"
+    ],
+    [
+      6,
+      "Training/Clementine 1/204_100.jpg"
+    ],
+    [
+      6,
+      "Training/Clementine 1/278_100.jpg"
+    ],
+    [
+      6,
+      "Training/Clementine 1/91_100.jpg"
+    ],
+    [
+      6,
+      "Training/Clementine 1/r_171_100.jpg"
+    ],
+    [
+      6,
+      "Training/Clementine 1/r_269_100.jpg"
+    ],
+    [
+      7,
+      "Training/Kaki 1/100_100.jpg"
+    ],
+    [
+      7,
+      "Training/Kaki 1/199_100.jpg"
+    ],
+    [
+      7,
+      "Training/Kaki 1/314_100.jpg"
+    ],
+    [
+      7,
+      "Training/Kaki 1/98_100.jpg"
+    ],
+    [
+      7,
+      "Training/Kaki 1/r_233_100.jpg"
+    ],
+    [
+      7,
+      "Training/Kaki 1/r_306_100.jpg"
+    ],
+    [
+      5,
+      "Training/Lemon 1/0_100.jpg"
+    ],
+    [
+      5,
+      "Training/Lemon 1/174_100.jpg"
+    ],
+    [
+      5,
+      "Training/Lemon 1/248_100.jpg"
+    ],
+    [
+      5,
+      "Training/Lemon 1/r_0_100.jpg"
+    ],
+    [
+      5,
+      "Training/Lemon 1/r_220_100.jpg"
+    ],
+    [
+      5,
+      "Training/Lemon 1/r_302_100.jpg"
+    ],
+    [
+      6,
+      "Training/Mandarine 1/0_100.jpg"
+    ],
+    [
+      6,
+      "Training/Mandarine 1/181_100.jpg"
+    ],
+    [
+      6,
+      "Training/Mandarine 1/320_100.jpg"
+    ],
+    [
+      6,
+      "Training/Mandarine 1/99_100.jpg"
+    ],
+    [
+      6,
+      "Training/Mandarine 1/r_189_100.jpg"
+    ],
+    [
+      6,
+      "Training/Mandarine 1/r_274_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 1/0_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 1/171_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 1/242_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 1/r_103_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 1/r_175_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 1/r_246_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 2/r0_0_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 2/r0_240_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 2/r1_0_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 2/r1_240_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 2/r2_0_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 2/r2_240_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 3/r0_0_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 3/r0_242_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 3/r0_9_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 3/r1_241_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 3/r1_98_100.jpg"
+    ],
+    [
+      4,
+      "Training/Orange 3/r2_240_100.jpg"
+    ],
+    [
+      3,
+      "Training/Pear 1/0_100.jpg"
+    ],
+    [
+      3,
+      "Training/Pear 1/174_100.jpg"
+    ],
+    [
+      3,
+      "Training/Pear 1/248_100.jpg"
+    ],
+    [
+      3,
+      "Training/Pear 1/r_0_100.jpg"
+    ],
+    [
+      3,
+      "Training/Pear 1/r_174_100.jpg"
+    ],
+    [
+      3,
+      "Training/Pear 1/r_248_100.jpg"
+    ]
+  ]
+}

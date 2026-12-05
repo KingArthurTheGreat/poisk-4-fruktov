@@ -25,3 +25,8 @@ models/portion-vision.onnx
 .env.*
 !.env.example
 kaggle.json
+
+# CLIP downloads this cache only when rebuilding the YOLO-World vocabulary.
+/weights/clip/
+
+/old/

@@ -19,10 +19,10 @@ def parser():
         p = sub.add_parser(name)
         p.add_argument("manifest")
         if name == "prepare":
-            p.add_argument("--output", default="data/prepared")
+            p.add_argument("--output", default="work/retired-datasets/prepared")
     p = sub.add_parser("train")
-    p.add_argument("--manifest", default="data/own/manifest.json")
-    p.add_argument("--data", default="data/prepared/data.yaml")
+    p.add_argument("--manifest", default="work/retired-datasets/own/manifest.json")
+    p.add_argument("--data", default="work/retired-datasets/prepared/data.yaml")
     p.add_argument("--epochs", type=int, default=50)
     p = sub.add_parser("evaluate")
     p.add_argument("manifest")
@@ -36,11 +36,18 @@ def parser():
     p = sub.add_parser("batch")
     p.add_argument("folder")
     p.add_argument("--output", default="exports/answers.csv")
-    p.add_argument("--config", default="configs/portions-frozen.json")
+    p.add_argument("--config", default="configs/seven-frozen.json")
     p.add_argument("--expect", type=int)
     p = sub.add_parser("convert")
     p.add_argument("csv")
     p.add_argument("--output", default="exports/form-fields.json")
+    for name in ("check-data", "prepare", "train", "evaluate"):
+        sub.choices[name].add_argument(
+            "--produce", action="store_true", help="Расширенный словарь LVIS"
+        )
+        sub.choices[name].add_argument(
+            "--seven", action="store_true", help="Выборка семи фруктов"
+        )
     return cli
 
 
@@ -49,7 +56,25 @@ def train(args, yaml_path, report):
 
     initial = load_config("configs/model.json")
     model = YOLO(str(ROOT / initial["weights"]))
+    partial_options = {}
+    if args.produce:
+        coverage = Path(yaml_path).parent / "coverage.json"
+        if not coverage.is_file():
+            raise ValueError(
+                "Для LVIS используйте проверенную выборку с coverage.json и scripts.train_mps"
+            )
+        from app.partial_labels import PartialTrainer
+
+        partial_options = {
+            "trainer": PartialTrainer,
+            "mosaic": 0.0,
+            "mixup": 0.0,
+            "cutmix": 0.0,
+            "copy_paste": 0.0,
+            "max_det": 1000,
+        }
     model.train(
+        **partial_options,
         data=str(yaml_path),
         epochs=args.epochs,
         imgsz=640,
@@ -63,6 +88,7 @@ def train(args, yaml_path, report):
         name="own",
         exist_ok=False,
     )
+    # Ultralytics выбирает свободное имя каталога. Берём фактический путь, чтобы не подхватить веса прошлого прогона.
     directory = Path(model.trainer.save_dir)
     best = directory / "weights/best.pt"
     config_path = directory / "candidate.json"
@@ -75,6 +101,8 @@ def train(args, yaml_path, report):
             "imgsz": 640,
             "device": "cpu",
             "status": "own candidate",
+            "seven_classes": args.seven,
+            "class_set": "produce" if args.produce else None,
         },
     )
     write(
@@ -93,7 +121,7 @@ def train(args, yaml_path, report):
 def main(argv=None):
     a = parser().parse_args(argv)
     if a.cmd in {"check-data", "prepare", "train", "evaluate"}:
-        report, rows = inspect_manifest(a.manifest)
+        report, rows = inspect_manifest(a.manifest, seven=a.seven, produce=a.produce)
         write("reports/data-check.json", report)
         if a.cmd == "check-data" or not report["passed"]:
             print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -110,9 +138,16 @@ def main(argv=None):
         if a.cmd == "evaluate":
             from scripts.metrics import evaluate
 
-            metrics = evaluate(
-                a.manifest, Detector(load_config(a.config)), a.select_threshold
-            )
+            config = load_config(a.config)
+            if (
+                bool(config.get("seven_classes") or config.get("extra_fruits"))
+                != a.seven
+                and not a.produce
+            ):
+                raise ValueError(
+                    "Для семиклассовой модели используйте --seven и соответствующий --config"
+                )
+            metrics = evaluate(a.manifest, Detector(config), a.select_threshold)
             metrics["dataset_sha256"] = report["dataset_sha256"]
             write(a.output, metrics)
             if a.select_threshold:

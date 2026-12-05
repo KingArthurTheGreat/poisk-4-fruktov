@@ -6,13 +6,14 @@ from pathlib import Path
 
 import numpy as np
 
-from app.core import CLASSES, counts, decode
+from app.core import CLASSES, counts, decode, scene_classes
 from app.tiles import iou
 from scripts.batch import hardware
 from scripts.dataset import read_labels
 
 
 def matched_objects(pred, truth, cid, threshold):
+    # Каждую эталонную рамку можно засчитать только один раз. Первой её получает самая уверенная подходящая детекция.
     remaining = [obj for obj in truth if obj["class_id"] == cid]
     accepted = sorted(
         (p for p in pred if p["class_id"] == cid), key=lambda p: -p["confidence"]
@@ -42,14 +43,15 @@ def average_precision(matches, support):
     hits = np.cumsum([flag for _, flag in ordered])
     recall = hits / support
     precision = hits / np.arange(1, len(ordered) + 1)
+    # Для каждой полноты берём лучшую точность, достигнутую при такой же или большей полноте.
     envelope = np.maximum.accumulate(precision[::-1])[::-1]
     indices = np.searchsorted(recall, np.arange(101) / 100)
     return float(np.append(envelope, 0)[indices].mean())
 
 
-def summarize(frames, confidence):
+def summarize(frames, confidence, labels=CLASSES):
     classes = {}
-    for cid, label in CLASSES.items():
+    for cid, label in labels.items():
         support = sum(t["class_id"] == cid for f in frames for t in f["truth"])
         aps = []
         for percent in range(50, 100, 5):
@@ -73,10 +75,11 @@ def summarize(frames, confidence):
                     "f1": 2 * tp / max(2 * tp + fp + fn, 1),
                 }
         classes[label].update(ap50=aps[0], ap50_95=float(np.mean(aps)))
+    # Ошибки классов могут компенсировать друг друга в общем количестве. Сохраняем обе оценки.
     absolute_errors, total_errors = [], []
     for f in frames:
         working = [p for p in f["predictions"] if p["confidence"] >= confidence]
-        pc, tc = counts(working), counts(f["truth"])
+        pc, tc = counts(working, labels), counts(f["truth"], labels)
         absolute_errors.extend(abs(pc[c] - tc[c]) for c in pc)
         total_errors.append(abs(sum(pc.values()) - sum(tc.values())))
 
@@ -94,11 +97,12 @@ def summarize(frames, confidence):
 
 
 def evaluate(manifest, detector, select=False):
+    labels = scene_classes(detector.config)
     path = Path(manifest)
     rows = [
         r
         for r in json.loads(path.read_text())
-        if r["split"] == "val" and r["source"] == "own" and r["eligible"] is True
+        if r["split"] == "val" and r["source"] == "own" and (labels != CLASSES or r["eligible"] is True)
     ]
     if not rows:
         raise ValueError("Нет собственных зачётных val-кадров")
@@ -109,7 +113,7 @@ def evaluate(manifest, detector, select=False):
         pred = detector.predict(image, threshold=0.001)
         elapsed += time.perf_counter() - start
         truth = []
-        boxes = read_labels(path.parent / row["label"])
+        boxes = read_labels(path.parent / row["label"], len(labels))
         fractions = row.get("fractions", [1] * len(boxes))
         for (cid, x, y, w, h), fraction in zip(boxes, fractions, strict=True):
             truth.append(
@@ -138,7 +142,7 @@ def evaluate(manifest, detector, select=False):
         # Match once, then scan thresholds. Lower-confidence predictions are visited last.
         totals = {
             cid: sum(t["class_id"] == cid for f in frames for t in f["truth"])
-            for cid, name in CLASSES.items()
+            for cid, name in labels.items()
         }
         matches = {
             cid: [
@@ -146,11 +150,11 @@ def evaluate(manifest, detector, select=False):
                 for f in frames
                 for pair in match(f["predictions"], f["truth"], cid, 0.5)
             ]
-            for cid in CLASSES
+            for cid in labels
         }
         for threshold in sorted({i / 100 for i in range(5, 100, 5)} | {conf}):
             f1 = []
-            for cid in CLASSES:
+            for cid in labels:
                 flags = [flag for score, flag in matches[cid] if score >= threshold]
                 f1.append(2 * sum(flags) / max(len(flags) + totals[cid], 1))
             sweep[threshold] = float(np.mean(f1))
@@ -159,7 +163,7 @@ def evaluate(manifest, detector, select=False):
         dataset=str(path),
         photos=len(frames),
         config=dict(detector.config, confidence=conf),
-        **summarize(frames, conf),
+        **summarize(frames, conf, labels),
         elapsed_seconds=elapsed,
         photos_per_second=len(frames) / elapsed,
         hardware=hardware(),
